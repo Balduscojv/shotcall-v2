@@ -14,13 +14,21 @@ export function Ball({ size = 36, stroke = 5 }: { size?: number; stroke?: number
   );
 }
 
+/** Marca do ClutchCall: tabela com contorno vermelho, bola laranja e rede em CC. Arquivo em public/brand. */
+export function LogoMark({ height = 36 }: { height?: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/brand/clutchcall-logo.png" alt="" aria-hidden="true" height={height} width={Math.round((height * 680) / 607)} style={{ height, width: "auto" }} />
+  );
+}
+
 /** compact: em tela estreita mostra só a bola (cabeçalho da área logada, com o menu ao lado). */
 export function Logo({ href = "/", compact = false }: { href?: string; compact?: boolean }) {
   return (
-    <Link href={href} className="flex items-center gap-2.5 text-chalk no-underline" aria-label="ShotCall, início">
-      <Ball />
+    <Link href={href} className="flex items-center gap-2.5 text-fg no-underline" aria-label="ClutchCall, início">
+      <LogoMark />
       <span className={`font-display text-xl sm:text-2xl ${compact ? "hidden min-[440px]:inline" : ""}`}>
-        SHOT<span className="text-orange">CALL</span>
+        CLUTCH<span className="text-brand">CALL</span>
       </span>
     </Link>
   );
