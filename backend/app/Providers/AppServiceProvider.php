@@ -56,12 +56,12 @@ class AppServiceProvider extends ServiceProvider
         $resetUrl = fn (User $user, string $token) => $front.'/redefinir-senha?'.http_build_query(['token' => $token, 'email' => $user->email]);
         ResetPassword::createUrlUsing($resetUrl);
         ResetPassword::toMailUsing(fn (User $user, string $token) => (new MailMessage)
-            ->subject('Crie uma senha nova no ShotCall')
+            ->subject('Crie uma senha nova no ClutchCall')
             ->greeting("Fala, {$user->name}!")
             ->line('Alguém (tomara que você) pediu uma senha nova para a sua conta.')
             ->action('Criar senha nova', $resetUrl($user, $token))
             ->line('O link vale por '.config('auth.passwords.users.expire').' minutos. Se não foi você, é só ignorar este e-mail.')
-            ->salutation('Até a quadra, ShotCall'));
+            ->salutation('Até a quadra, ClutchCall'));
 
         // A assinatura é da URL relativa: o site repassa os parâmetros para /api pelo proxy.
         VerifyEmail::createUrlUsing(function (User $user) use ($front) {
@@ -73,11 +73,11 @@ class AppServiceProvider extends ServiceProvider
             return $front.'/verificar-email?'.http_build_query(['id' => $user->getKey(), 'hash' => sha1($user->getEmailForVerification())] + $query);
         });
         VerifyEmail::toMailUsing(fn (User $user, string $url) => (new MailMessage)
-            ->subject('Confirme seu e-mail no ShotCall')
+            ->subject('Confirme seu e-mail no ClutchCall')
             ->greeting("Bem-vindo, {$user->name}!")
             ->line('Falta um passo: confirme que este e-mail é seu.')
             ->action('Confirmar e-mail', $url)
-            ->line('O link vale por 3 dias. Se você não criou conta no ShotCall, ignore este e-mail.')
-            ->salutation('Até a quadra, ShotCall'));
+            ->line('O link vale por 3 dias. Se você não criou conta no ClutchCall, ignore este e-mail.')
+            ->salutation('Até a quadra, ClutchCall'));
     }
 }

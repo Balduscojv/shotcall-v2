@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->call([TeamSeeder::class, SeasonSeeder::class, CosmeticSeeder::class, MissionSeeder::class]);
 
         // Conta de sistema, dona da Liga Global em que todo usuário entra.
-        $system = User::firstOrCreate(['email' => 'sistema@shotcall.app'], ['name' => 'ShotCall', 'handle' => 'shotcall']);
+        $system = User::firstOrCreate(['email' => 'sistema@shotcall.app'], ['name' => 'ClutchCall', 'handle' => 'shotcall']);
 
         League::firstOrCreate(['is_global' => true], [
             'slug' => 'global', 'name' => 'Liga Global', 'color' => '#FF5A1F', 'owner_id' => $system->id,

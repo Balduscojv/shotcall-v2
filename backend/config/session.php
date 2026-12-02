@@ -34,7 +34,7 @@ return [
 
     'lifetime' => (int) env('SESSION_LIFETIME', 120),
 
-    // ShotCall: a sessão morre quando o navegador fecha. Quem marca "Manter conectado" volta
+    // ClutchCall: a sessão morre quando o navegador fecha. Quem marca "Manter conectado" volta
     // logado pelo cookie de lembrar (remember_web_*), não por esta sessão.
     'expire_on_close' => (bool) env('SESSION_EXPIRE_ON_CLOSE', true),
 
