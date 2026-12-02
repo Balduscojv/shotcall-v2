@@ -4,13 +4,13 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-60 enabled:active:translate-x-0.5 enabled:active:translate-y-0.5";
 
 const variants = {
-  /** Ação principal: limão com contorno e sombra chapada. */
-  primary: "border-2 border-ink bg-lime text-ink shadow-hard-sm hover:-translate-y-0.5",
-  /** Chamada de destaque: degradê laranja → rosa → roxo, fonte display. */
-  hype: "border-2 border-ink bg-hype font-display font-normal text-ink shadow-hard hover:-translate-y-0.5",
+  /** Ação principal: cor da marca com contorno e sombra chapada. */
+  primary: "border-2 border-ink bg-brand text-on-brand shadow-hard-sm hover:-translate-y-0.5",
+  /** Chamada de destaque: degradê da marca (laranja → vermelho no escuro, roxo no claro), fonte display. */
+  hype: "border-2 border-ink bg-hype font-display font-normal text-on-brand shadow-hard hover:-translate-y-0.5",
   /** Secundária: só contorno claro. */
-  outline: "border-2 border-chalk text-chalk hover:bg-chalk hover:text-ink",
-  ghost: "text-muted hover:text-chalk",
+  outline: "border-2 border-fg text-fg hover:bg-fg hover:text-ground",
+  ghost: "text-muted hover:text-fg",
 } as const;
 
 const sizes = {

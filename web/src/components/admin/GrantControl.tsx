@@ -68,7 +68,7 @@ export function GrantControl({
             maxLength={120}
             autoComplete="off"
             placeholder="Motivo (opcional)"
-            className="h-10 rounded-full border-2 border-ink bg-surface px-4 text-sm font-semibold text-chalk outline-none placeholder:text-subtle/70 focus:border-cyan"
+            className="h-10 rounded-full border-2 border-ink bg-surface px-4 text-sm font-semibold text-fg outline-none placeholder:text-subtle/70 focus:border-link"
           />
           <button type="submit" disabled={pending} className={buttonClass("primary", "md", "w-full")}>
             {pending ? "Liberando…" : "Liberar"}

@@ -42,15 +42,15 @@ export function WeekStrip({ meta }: { meta: GamesDay["meta"] }) {
                 aria-label={`${today ? "Hoje, " : ""}${weekdayShort(d.date)} ${dayOfMonth(d.date)}: ${d.games} jogo(s)${d.live ? `, ${d.live} ao vivo` : ""}`}
                 className={`flex h-[68px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 no-underline transition-colors ${
                   active
-                    ? "border-ink bg-orange text-ink shadow-hard-sm"
+                    ? "border-ink bg-brand text-on-brand shadow-hard-sm"
                     : d.games
-                      ? "border-surface bg-panel text-chalk hover:border-chalk"
-                      : "border-surface bg-transparent text-subtle hover:border-chalk"
+                      ? "border-surface bg-panel text-fg hover:border-fg"
+                      : "border-surface bg-transparent text-subtle hover:border-fg"
                 }`}
               >
                 <span className="text-[9px] font-extrabold sm:text-[11px] sm:tracking-wide">{today ? "HOJE" : weekdayShort(d.date)}</span>
                 <span className="font-score text-2xl leading-none tabular-nums">{dayOfMonth(d.date)}</span>
-                <span className={`flex h-2 items-center gap-0.5 ${active ? "text-ink" : d.live ? "text-pink" : "text-muted"}`} aria-hidden="true">
+                <span className={`flex h-2 items-center gap-0.5 ${active ? "text-ink" : d.live ? "text-danger" : "text-muted"}`} aria-hidden="true">
                   {d.live ? (
                     <span className="size-1.5 animate-pulse-dot rounded-full bg-current" />
                   ) : (

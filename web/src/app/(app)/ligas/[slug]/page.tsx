@@ -80,7 +80,7 @@ async function LeagueView({ params, searchParams }: { params: Promise<{ slug: st
       {league.finished_at && (
         <section
           aria-labelledby="h-encerrada"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-[3px] border-ink bg-[linear-gradient(140deg,var(--color-yellow),var(--color-orange))] p-5 text-ink shadow-hard"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border-[3px] border-ink bg-[linear-gradient(140deg,var(--color-yellow),var(--color-flame))] p-5 text-ink shadow-hard"
         >
           <div className="flex flex-col gap-1">
             <h2 id="h-encerrada" className="font-display text-xl">TEMPORADA ENCERRADA</h2>
@@ -117,12 +117,12 @@ async function LeagueView({ params, searchParams }: { params: Promise<{ slug: st
                     league.can.moderate && !isOwner && !isMe && (league.role === "OWNER" || member.league_role === "MEMBER");
                   return (
                     <li key={member.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-panel p-3">
-                      <Link href={`/u/${member.handle}`} className="flex min-w-0 items-center gap-3 text-chalk no-underline">
+                      <Link href={`/u/${member.handle}`} className="flex min-w-0 items-center gap-3 text-fg no-underline">
                         <Avatar user={member} size="xs" />
                         <span className="flex min-w-0 flex-col">
                           <span className="truncate text-sm font-extrabold">
                             {member.name}
-                            {isMe && <span className="text-lime"> (você)</span>}
+                            {isMe && <span className="text-good"> (você)</span>}
                           </span>
                           <span className="truncate text-xs text-muted">{roleLabel[member.league_role]}</span>
                         </span>

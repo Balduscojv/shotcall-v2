@@ -65,7 +65,7 @@ function BellLink({ count, active }: { count: number; active: boolean }) {
       aria-label={label}
       title={label}
       aria-current={active ? "page" : undefined}
-      className={`relative inline-flex size-11 items-center justify-center rounded-full no-underline hover:text-lime ${active ? "text-lime" : "text-chalk"}`}
+      className={`relative inline-flex size-11 items-center justify-center rounded-full no-underline hover:text-brand ${active ? "text-good" : "text-fg"}`}
     >
       <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8" />
@@ -74,7 +74,7 @@ function BellLink({ count, active }: { count: number; active: boolean }) {
       {count > 0 && (
         <span
           aria-hidden="true"
-          className="absolute top-0.5 right-0 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-ink bg-pink px-1 text-xs font-extrabold text-ink"
+          className="absolute top-0.5 right-0 inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-ink bg-live px-1 text-xs font-extrabold text-on-live"
         >
           {count > 9 ? "9+" : count}
         </span>

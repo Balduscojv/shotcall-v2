@@ -63,7 +63,7 @@ function Locked({ game }: { game: GameDetail }) {
                 </span>
                 {now && <span className="truncate text-xs text-subtle">{now}</span>}
               </span>
-              <strong className={`flex shrink-0 items-center gap-1.5 ${hit === undefined ? "" : hit ? "text-lime" : "text-pink"}`}>
+              <strong className={`flex shrink-0 items-center gap-1.5 ${hit === undefined ? "" : hit ? "text-good" : "text-danger"}`}>
                 {pick}
                 {hit !== undefined && <span aria-label={hit ? (final ? "acertou" : "dando certo") : final ? "errou" : "dando errado"}>{hit ? "▲" : "▼"}</span>}
               </strong>
@@ -78,7 +78,7 @@ function Locked({ game }: { game: GameDetail }) {
           </div>
           <p className="text-sm text-muted">
             {mine.provisional ? `${mine.correct} de 3 certos até agora` : `${mine.correct} de 3 certos`} ·{" "}
-            <strong className="text-chalk">
+            <strong className="text-fg">
               {mine.points} {mine.points === 1 ? "ponto" : "pontos"}
             </strong>
             {mine.provisional && final && " · apurando"}

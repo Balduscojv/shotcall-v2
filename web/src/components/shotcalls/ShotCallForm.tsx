@@ -87,7 +87,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
             setPicking(false);
             setSaved(false);
           }}
-          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left ${active ? "bg-purple/25" : "hover:bg-surface"}`}
+          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left ${active ? "bg-boost/25" : "hover:bg-surface"}`}
         >
           <span className="h-8 w-1.5 shrink-0 rounded-full" style={{ background: teamAccent(team) }} aria-hidden="true" />
           <span className="flex min-w-0 flex-1 flex-col">
@@ -97,7 +97,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
               {c.position && ` · ${c.position}`} · {formatAverage(c.average)}
             </span>
           </span>
-          {active && <span className="text-purple">{check}</span>}
+          {active && <span className="text-boost">{check}</span>}
         </button>
       </li>
     );
@@ -105,7 +105,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="rounded-xl bg-purple/15 px-3 py-2 text-xs font-bold text-[#C4B5FD]">
+      <p className="rounded-xl bg-boost/15 px-3 py-2 text-xs font-bold text-boost-text">
         Cada acerto vira boost no seu time do fantasy nesta rodada: vencedor +1%, margem +2%, MVP +3%.
       </p>
       <fieldset className="m-0 border-0 p-0">
@@ -123,7 +123,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
                   setSaved(false);
                 }}
                 className={`flex h-[52px] items-center justify-center gap-2 rounded-2xl border-2 font-display text-base ${
-                  active ? "border-ink bg-cyan text-ink shadow-hard-sm" : "border-surface bg-panel text-chalk hover:border-chalk"
+                  active ? "border-ink bg-cyan text-ink shadow-hard-sm" : "border-surface bg-panel text-fg hover:border-fg"
                 }`}
               >
                 {active && check}
@@ -151,7 +151,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
                   setSaved(false);
                 }}
                 className={`h-[46px] rounded-xl border-2 text-sm font-extrabold ${
-                  active ? "border-ink bg-lime text-ink shadow-hard-sm" : "border-surface bg-panel text-chalk hover:border-chalk"
+                  active ? "border-ink bg-lime text-ink shadow-hard-sm" : "border-surface bg-panel text-fg hover:border-fg"
                 }`}
               >
                 {bandLabel[b]}
@@ -165,7 +165,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
         <Legend n={3} title="MVP DO JOGO" points={3} />
         <p className="-mt-1 mb-2 text-xs text-subtle">Quem fizer mais pontos fantasy na partida.</p>
         {chosen && !picking ? (
-          <div className="flex items-center gap-3 rounded-2xl border-2 border-purple bg-[#1C1730] px-3 py-2.5">
+          <div className="flex items-center gap-3 rounded-2xl border-2 border-boost bg-boost-bg px-3 py-2.5">
             <span className="h-10 w-1.5 shrink-0 rounded-full" style={{ background: teamAccent(teamOf(chosen.team_id)) }} aria-hidden="true" />
             <span className="flex min-w-0 flex-1 flex-col">
               <strong className="truncate">{chosen.name}</strong>
@@ -173,7 +173,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
                 {teamOf(chosen.team_id).tricode} · {formatAverage(chosen.average)}
               </span>
             </span>
-            <button type="button" onClick={() => setPicking(true)} className="h-11 px-2 text-sm font-extrabold text-[#C4B5FD] hover:text-chalk">
+            <button type="button" onClick={() => setPicking(true)} className="h-11 px-2 text-sm font-extrabold text-boost-text hover:text-fg">
               Trocar
             </button>
           </div>
@@ -189,7 +189,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar jogador"
-                className="h-10 min-w-0 flex-1 rounded-xl border-2 border-surface bg-ground px-3 text-sm text-chalk placeholder:text-subtle focus:border-cyan focus:outline-none"
+                className="h-10 min-w-0 flex-1 rounded-xl border-2 border-surface bg-ground px-3 text-sm text-fg placeholder:text-subtle focus:border-link focus:outline-none"
               />
               <div className="flex gap-1" role="group" aria-label="Filtrar por time">
                 {(["all", away, home] as const).map((t) => {
@@ -201,7 +201,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
                       type="button"
                       aria-pressed={active}
                       onClick={() => setTeamFilter(id)}
-                      className={`h-10 rounded-xl px-3 text-xs font-extrabold ${active ? "bg-chalk text-ink" : "bg-surface text-chalk"}`}
+                      className={`h-10 rounded-xl px-3 text-xs font-extrabold ${active ? "bg-chalk text-ink" : "bg-surface text-fg"}`}
                     >
                       {t === "all" ? "Todos" : t.tricode}
                     </button>
@@ -224,7 +224,7 @@ export function ShotCallForm({ gameId, home, away, shotCall }: { gameId: string;
           {error ? (
             <span className="font-bold text-danger">{error}</span>
           ) : saved || (mine && !dirty) ? (
-            <span className="font-bold text-lime">Palpite cravado. Dá para mudar até a bola subir.</span>
+            <span className="font-bold text-good">Palpite cravado. Dá para mudar até a bola subir.</span>
           ) : (
             <span className="text-subtle">Você pode mudar até a bola subir.</span>
           )}

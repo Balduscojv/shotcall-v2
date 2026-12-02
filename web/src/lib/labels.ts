@@ -7,9 +7,9 @@ export const roleLabel: Record<UserRole, string> = {
 };
 
 export const roleStyle: Record<UserRole, string> = {
-  admin: "bg-orange text-ink",
+  admin: "bg-brand text-on-brand",
   moderator: "bg-cyan text-ink",
-  player: "bg-surface text-chalk",
+  player: "bg-surface text-fg",
 };
 
 export const roles = Object.keys(roleLabel) as UserRole[];

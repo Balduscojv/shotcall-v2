@@ -4,7 +4,7 @@ import { serverApi } from "@/lib/server-api";
 import type { FriendRequests } from "@/lib/types";
 
 export const profileNavClass =
-  "inline-flex h-11 items-center gap-1.5 px-2 font-bold whitespace-nowrap text-chalk no-underline hover:text-lime sm:px-3";
+  "inline-flex h-11 items-center gap-1.5 px-2 font-bold whitespace-nowrap text-fg no-underline hover:text-brand sm:px-3";
 
 /** "Meu perfil" sem consultar nada: o fallback enquanto a contagem de pedidos carrega. */
 export function ProfileNavLinkStatic() {
@@ -33,7 +33,7 @@ export async function ProfileNavLink() {
       <span className="sm:hidden">Perfil</span>
       <span className="hidden sm:inline">Meu perfil</span>
       <span
-        className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-ink bg-pink px-1 text-xs font-extrabold text-ink"
+        className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-ink bg-live px-1 text-xs font-extrabold text-on-live"
         aria-label={label}
         title={label}
       >

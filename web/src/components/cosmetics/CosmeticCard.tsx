@@ -29,7 +29,7 @@ export function CosmeticCard({
           {rarityLabel[cosmetic.rarity].toUpperCase()}
         </span>
         {cosmetic.equipped ? (
-          <span className="text-xs font-extrabold text-lime">EM USO</span>
+          <span className="text-xs font-extrabold text-good">EM USO</span>
         ) : (
           cosmetic.secret && <span className="text-xs font-extrabold text-subtle">MISSÃO SECRETA</span>
         )}

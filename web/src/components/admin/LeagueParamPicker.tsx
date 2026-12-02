@@ -69,7 +69,7 @@ export function LeagueParamPicker({
             onChange(0);
             setSelected(null);
           }}
-          className={`h-11 rounded-full border-2 px-4 text-sm font-extrabold ${value === 0 ? "border-ink bg-lime text-ink" : "border-surface text-muted hover:text-chalk"}`}
+          className={`h-11 rounded-full border-2 px-4 text-sm font-extrabold ${value === 0 ? "border-ink bg-lime text-ink" : "border-surface text-muted hover:text-fg"}`}
         >
           Qualquer liga
         </button>
@@ -92,7 +92,7 @@ export function LeagueParamPicker({
         onChange={(e) => setTerm(e.target.value)}
         placeholder="Buscar uma liga específica pelo nome"
         autoComplete="off"
-        className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-chalk outline-none placeholder:text-subtle/70 focus:border-cyan"
+        className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-fg outline-none placeholder:text-subtle/70 focus:border-link"
       />
       <div aria-live="polite">
         {term.trim().length >= 2 && shown.length === 0 && <p className="text-sm text-subtle">Nenhuma liga com “{term.trim()}”.</p>}

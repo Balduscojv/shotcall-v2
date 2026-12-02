@@ -12,7 +12,7 @@ export const metadata = { title: "Nova missão" };
 export default function NewMissionPage() {
   return (
     <div className="flex flex-col gap-6 px-4 pt-6 sm:px-0">
-      <Link href="/admin/missoes" className="self-start text-sm font-bold text-muted no-underline hover:text-chalk">
+      <Link href="/admin/missoes" className="self-start text-sm font-bold text-muted no-underline hover:text-fg">
         ← Missões
       </Link>
       <h1 className="font-display text-3xl">NOVA MISSÃO</h1>

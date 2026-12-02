@@ -63,7 +63,7 @@ async function Missions() {
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex min-w-0 flex-col">
               <span className="text-xl leading-snug font-extrabold">{m.name}</span>
-              <span className="text-sm text-cyan">{m.condition_label}</span>
+              <span className="text-sm text-link">{m.condition_label}</span>
             </div>
             {m.secret && <span className="rounded-md border-2 border-ink bg-surface px-2 py-0.5 font-display text-[11px]">SECRETA</span>}
           </div>

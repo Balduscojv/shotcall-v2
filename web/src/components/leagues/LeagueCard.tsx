@@ -44,7 +44,7 @@ export function LeagueCard({ league, linked = true }: { league: ProfileLeague; l
     </>
   );
 
-  const box = "flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-panel p-4 text-chalk shadow-hard";
+  const box = "flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-panel p-4 text-fg shadow-hard";
   return (
     <li className="flex">
       {linked ? (

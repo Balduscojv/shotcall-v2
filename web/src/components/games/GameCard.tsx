@@ -16,8 +16,8 @@ function ShotCallTag({ game }: { game: Game }) {
     );
   }
   if (call) return <span className={`${base} bg-cyan text-ink`}>{game.status === "SCHEDULED" ? "Palpite cravado" : "Palpite travado"}</span>;
-  if (game.status === "SCHEDULED") return <span className={`${base} border-2 border-lime text-lime group-hover:bg-lime group-hover:text-ink`}>Palpitar →</span>;
-  return <span className="shrink-0 text-cyan group-hover:text-lime">{game.status === "LIVE" ? "Acompanhar" : "Ver jogo"} →</span>;
+  if (game.status === "SCHEDULED") return <span className={`${base} border-2 border-lime text-good group-hover:bg-lime group-hover:text-ink`}>Palpitar →</span>;
+  return <span className="shrink-0 text-link group-hover:text-brand">{game.status === "LIVE" ? "Acompanhar" : "Ver jogo"} →</span>;
 }
 
 /** Card do calendário: faixa com as cores dos dois times, placar (ou horário) e onde passa. */
@@ -35,11 +35,11 @@ export function GameCard({ game, nbaDay }: { game: Game; nbaDay: string }) {
           <TeamLogo team={team} size={34} />
           <span className="font-display text-xl leading-none drop-shadow-[2px_2px_0_var(--color-ink)]">{team.tricode}</span>
         </span>
-        <span className="truncate text-xs font-bold text-chalk/85">{team.name}</span>
+        <span className="truncate text-xs font-bold text-fg/85">{team.name}</span>
         {scored && (
           <span
             className={`font-score text-5xl leading-none tabular-nums drop-shadow-[3px_3px_0_var(--color-ink)] ${
-              ahead === which ? "text-yellow" : "text-chalk"
+              ahead === which ? "text-yellow" : "text-fg"
             }`}
           >
             {score}
@@ -57,7 +57,7 @@ export function GameCard({ game, nbaDay }: { game: Game; nbaDay: string }) {
       <Link
         href={`/jogos/${game.id}`}
         aria-label={label.replace(/\s+/g, " ")}
-        className={`group flex flex-col overflow-hidden rounded-2xl border-[3px] border-ink text-chalk no-underline transition-transform hover:-translate-y-0.5 ${
+        className={`group flex flex-col overflow-hidden rounded-2xl border-[3px] border-ink text-fg no-underline transition-transform hover:-translate-y-0.5 ${
           live ? "shadow-hard-lg" : "shadow-hard"
         }`}
       >

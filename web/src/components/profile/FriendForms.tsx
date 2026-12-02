@@ -88,7 +88,7 @@ export function AddFriendForm() {
               spellCheck={false}
               placeholder="crava_tudo"
               aria-describedby="add-friend-results"
-              className="h-full w-full min-w-0 bg-transparent pr-4 pl-1 font-semibold text-chalk outline-none placeholder:text-subtle/70"
+              className="h-full w-full min-w-0 bg-transparent pr-4 pl-1 font-semibold text-fg outline-none placeholder:text-subtle/70"
             />
           </div>
           <button type="submit" disabled={pending || !query} className={buttonClass("primary")}>
@@ -96,7 +96,7 @@ export function AddFriendForm() {
           </button>
         </div>
         {message && (
-          <p role="status" className={`text-sm font-bold ${message.ok ? "text-lime" : "text-danger"}`}>
+          <p role="status" className={`text-sm font-bold ${message.ok ? "text-good" : "text-danger"}`}>
             {message.text}
           </p>
         )}
@@ -110,11 +110,11 @@ export function AddFriendForm() {
           <ul className="flex flex-col gap-2" aria-label="Resultados da busca">
             {shown.map((user) => (
               <li key={user.id} className="flex flex-wrap items-center justify-between gap-3">
-                <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-chalk no-underline">
+                <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-fg no-underline">
                   <Avatar user={user} size="sm" />
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate font-extrabold">{user.name}</span>
-                    <span className="truncate text-sm text-cyan">@{user.handle}</span>
+                    <span className="truncate text-sm text-link">@{user.handle}</span>
                   </span>
                 </Link>
                 <ResultAction user={user} onChange={(status) => setStatus(user.handle!, status)} />
@@ -184,7 +184,7 @@ function ResultAction({ user, onChange }: { user: FriendSearchResult; onChange: 
       );
       break;
     case "FRIENDS":
-      action = <span className="px-3 text-sm font-extrabold text-lime">Amigos</span>;
+      action = <span className="px-3 text-sm font-extrabold text-good">Amigos</span>;
       break;
   }
 

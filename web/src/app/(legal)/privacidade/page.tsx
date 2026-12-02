@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <h1>POLÍTICA DE PRIVACIDADE</h1>
       <p className="text-sm">Atualizada em {LEGAL.updatedAt}.</p>
       <p>
-        Esta política explica quais dados pessoais o ShotCall trata, para quê, e como você controla esses dados, conforme a Lei Geral de
+        Esta política explica quais dados pessoais o ClutchCall trata, para quê, e como você controla esses dados, conforme a Lei Geral de
         Proteção de Dados (Lei 13.709/2018, LGPD).
       </p>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       <h2>Com quem compartilhamos</h2>
       <p>
         Só com empresas que nos ajudam a operar o serviço, como hospedagem e envio de e-mail, e apenas o necessário para isso. Se você entrar
-        com o Google, o Google sabe que você usou o login dele no ShotCall.
+        com o Google, o Google sabe que você usou o login dele no ClutchCall.
       </p>
 
       <h2>Cookies</h2>
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
       </ul>
 
       <h2>Menores de idade</h2>
-      <p>O ShotCall não é destinado a menores de 13 anos. Menores de 18 anos devem usar o serviço com a autorização dos responsáveis.</p>
+      <p>O ClutchCall não é destinado a menores de 13 anos. Menores de 18 anos devem usar o serviço com a autorização dos responsáveis.</p>
 
       <h2>Mudanças nesta política</h2>
       <p>Se mudarmos algo importante, avisamos no app antes de a mudança valer.</p>

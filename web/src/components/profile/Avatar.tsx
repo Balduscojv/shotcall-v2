@@ -32,7 +32,7 @@ export function Avatar({ user, size = "md" }: { user: AvatarUser; size?: keyof t
   // arte da moldura pode sair do círculo sem ser cortada.
   return (
     <span
-      className={`relative inline-flex shrink-0 rounded-full bg-surface font-display text-chalk ${frame.className} ${sizes[size]} ${room}`}
+      className={`relative inline-flex shrink-0 rounded-full bg-surface font-display text-fg ${frame.className} ${sizes[size]} ${room}`}
       style={frame.style}
     >
       <span className="flex size-full items-center justify-center overflow-hidden rounded-full">

@@ -40,7 +40,7 @@ async function GameView({ params }: Pick<PageProps<"/jogos/[id]">, "params">) {
   const score = (side: "home" | "away") => (
     <span
       className={`font-score text-6xl leading-none tabular-nums drop-shadow-[3px_3px_0_var(--color-ink)] sm:text-8xl ${
-        ahead === side ? "text-yellow" : "text-chalk"
+        ahead === side ? "text-yellow" : "text-fg"
       }`}
     >
       {side === "home" ? game.home_score : game.away_score}
@@ -58,7 +58,7 @@ async function GameView({ params }: Pick<PageProps<"/jogos/[id]">, "params">) {
       <TeamLogo team={team} size={44} />
       <span className={`flex min-w-0 flex-col ${side === "home" ? "items-end" : ""}`}>
         <span className="font-display text-xl leading-none drop-shadow-[2px_2px_0_var(--color-ink)] sm:text-2xl">{team.tricode}</span>
-        <span className="text-xs font-bold break-words text-chalk/85 sm:text-sm">
+        <span className="text-xs font-bold break-words text-fg/85 sm:text-sm">
           {team.city} {team.name}
         </span>
       </span>
@@ -68,7 +68,7 @@ async function GameView({ params }: Pick<PageProps<"/jogos/[id]">, "params">) {
   return (
     <>
       <AutoRefresh enabled={live} seconds={10} />
-      <Link href={`/jogos?data=${day}`} className="self-start text-sm font-bold text-cyan no-underline hover:text-lime">
+      <Link href={`/jogos?data=${day}`} className="self-start text-sm font-bold text-link no-underline hover:text-brand">
         ← Jogos de {longDay(day)}
       </Link>
 
@@ -156,7 +156,7 @@ function Quarters({ game }: { game: GameDetail }) {
               <tr key={side} className="border-t-2 border-surface">
                 <th scope="row" className="px-3 py-2 text-left font-display text-sm">{game[side].tricode}</th>
                 {game.periods.map((p) => (
-                  <td key={p.period} className={`px-3 py-2 ${best(p) === side ? "font-extrabold text-lime" : ""}`}>
+                  <td key={p.period} className={`px-3 py-2 ${best(p) === side ? "font-extrabold text-good" : ""}`}>
                     {side === "home" ? p.home_points : p.away_points}
                   </td>
                 ))}
@@ -218,14 +218,14 @@ function BoxScore({ team, sheet }: { team: Team; sheet: TeamSheet }) {
                     {p.position && <span className="ml-1.5 text-xs text-subtle">{p.position}</span>}
                   </th>
                   {cols.map(([key, short]) => (
-                    <td key={short} className={`px-2 py-2 ${key === "pts" ? "font-extrabold text-chalk" : "text-muted"}`}>
+                    <td key={short} className={`px-2 py-2 ${key === "pts" ? "font-extrabold text-fg" : "text-muted"}`}>
                       {p[key] ?? "—"}
                     </td>
                   ))}
                   <td className="px-2 py-2 text-muted">{p.fgm}-{p.fga}</td>
                   <td className="px-2 py-2 text-muted">{p.fg3m}</td>
                   <td className="px-2 py-2 text-muted">{p.ftm}-{p.fta}</td>
-                  <td className={`px-3 py-2 ${p.plus_minus > 0 ? "text-lime" : p.plus_minus < 0 ? "text-pink" : "text-muted"}`}>
+                  <td className={`px-3 py-2 ${p.plus_minus > 0 ? "text-good" : p.plus_minus < 0 ? "text-danger" : "text-muted"}`}>
                     {p.plus_minus > 0 ? `+${p.plus_minus}` : p.plus_minus}
                   </td>
                 </tr>

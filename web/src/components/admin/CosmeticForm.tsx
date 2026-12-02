@@ -133,7 +133,7 @@ export function CosmeticForm({ cosmetic }: { cosmetic?: AdminCosmetic }) {
             onChange={(e) => setDescription(e.target.value)}
             maxLength={200}
             rows={2}
-            className="rounded-xl border-2 border-ink bg-surface px-4 py-3 font-semibold text-chalk outline-none focus:border-cyan"
+            className="rounded-xl border-2 border-ink bg-surface px-4 py-3 font-semibold text-fg outline-none focus:border-link"
           />
         </div>
 
@@ -165,7 +165,7 @@ export function CosmeticForm({ cosmetic }: { cosmetic?: AdminCosmetic }) {
               <label
                 key={r}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2 font-display text-xs ${
-                  rarity === r ? `border-chalk ${rarityStyle[r]} ring-2 ring-cyan` : "border-ink bg-surface text-chalk"
+                  rarity === r ? `border-fg ${rarityStyle[r]} ring-2 ring-cyan` : "border-ink bg-surface text-fg"
                 }`}
               >
                 <input type="radio" name="rarity" value={r} checked={rarity === r} onChange={() => setRarity(r)} className="sr-only" />
@@ -185,7 +185,7 @@ export function CosmeticForm({ cosmetic }: { cosmetic?: AdminCosmetic }) {
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
               onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
-              className="text-sm font-semibold text-muted file:mr-3 file:h-11 file:rounded-full file:border-2 file:border-chalk file:bg-transparent file:px-4 file:font-extrabold file:text-chalk"
+              className="text-sm font-semibold text-muted file:mr-3 file:h-11 file:rounded-full file:border-2 file:border-fg file:bg-transparent file:px-4 file:font-extrabold file:text-fg"
             />
             <p className={`text-sm ${err("image") ? "font-bold text-danger" : "text-subtle"}`}>
               {err("image") ??
@@ -203,7 +203,7 @@ export function CosmeticForm({ cosmetic }: { cosmetic?: AdminCosmetic }) {
                   onClick={() => setColor(s)}
                   aria-label={`Usar a cor ${s}`}
                   aria-pressed={color === s}
-                  className={`size-9 rounded-full border-2 ${color === s ? "border-chalk ring-2 ring-cyan" : "border-ink"}`}
+                  className={`size-9 rounded-full border-2 ${color === s ? "border-fg ring-2 ring-cyan" : "border-ink"}`}
                   style={{ backgroundColor: s }}
                 />
               ))}
@@ -216,7 +216,7 @@ export function CosmeticForm({ cosmetic }: { cosmetic?: AdminCosmetic }) {
               />
               <code className="text-sm text-muted">{color || "arte própria"}</code>
               {editing && cosmetic?.asset_key && color && (
-                <button type="button" onClick={() => setColor("")} className="text-sm font-bold text-cyan underline">
+                <button type="button" onClick={() => setColor("")} className="text-sm font-bold text-link underline">
                   Voltar à arte própria
                 </button>
               )}

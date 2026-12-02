@@ -59,7 +59,7 @@ export function LoginForm() {
         required
         error={error?.field("password")}
       />
-      <Link href="/esqueci-senha" className="-mt-3 self-end text-sm font-bold text-cyan underline-offset-4 hover:underline">
+      <Link href="/esqueci-senha" className="-mt-3 self-end text-sm font-bold text-link underline-offset-4 hover:underline">
         Esqueci a senha
       </Link>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-muted">
@@ -71,7 +71,7 @@ export function LoginForm() {
       </button>
       <p className="text-center text-sm text-muted">
         Ainda não tem conta?{" "}
-        <Link href="/criar-conta" className="font-extrabold text-lime underline-offset-4 hover:underline">
+        <Link href="/criar-conta" className="font-extrabold text-good underline-offset-4 hover:underline">
           Criar conta grátis
         </Link>
       </p>

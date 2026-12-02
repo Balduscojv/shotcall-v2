@@ -67,7 +67,7 @@ async function UsersList({ searchParams }: { searchParams: Promise<Search> }) {
             autoComplete="off"
             spellCheck={false}
             placeholder="crava_tudo"
-            className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-chalk outline-none placeholder:text-subtle/70 focus:border-cyan"
+            className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-fg outline-none placeholder:text-subtle/70 focus:border-link"
           />
         </div>
         <div className="flex flex-col gap-1.5">
@@ -78,7 +78,7 @@ async function UsersList({ searchParams }: { searchParams: Promise<Search> }) {
             id="papel"
             name="papel"
             defaultValue={role ?? ""}
-            className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-bold text-chalk outline-none focus:border-cyan"
+            className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-bold text-fg outline-none focus:border-link"
           >
             <option value="">Todos</option>
             {roles.map((r) => (
@@ -114,7 +114,7 @@ async function UsersList({ searchParams }: { searchParams: Promise<Search> }) {
                 key={user.id}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[3px] border-ink bg-panel p-3"
               >
-                <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-chalk no-underline">
+                <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-fg no-underline">
                   <Avatar user={user} size="sm" />
                   <span className="flex min-w-0 flex-col">
                     <span className="flex items-center gap-2">
@@ -124,7 +124,7 @@ async function UsersList({ searchParams }: { searchParams: Promise<Search> }) {
                       </span>
                     </span>
                     <span className="truncate text-sm">
-                      <span className="text-cyan">@{user.handle}</span>
+                      <span className="text-link">@{user.handle}</span>
                       {user.equipped?.title && <span className="text-subtle"> · {user.equipped.title.name}</span>}
                       {user.email && <span className="text-subtle"> · {user.email}</span>}
                     </span>

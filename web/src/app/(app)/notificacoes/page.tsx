@@ -59,11 +59,11 @@ function NotificationRow({ notification: n }: { notification: AppNotification })
         </span>
         <span className="text-sm text-muted">{n.body}</span>
       </span>
-      {unread && <span className="mt-2 size-2.5 shrink-0 rounded-full bg-pink" aria-label="Nova" />}
+      {unread && <span className="mt-2 size-2.5 shrink-0 rounded-full bg-live" aria-label="Nova" />}
     </>
   );
 
-  const box = `flex items-start gap-3 rounded-2xl border-[3px] p-3 text-chalk no-underline ${
+  const box = `flex items-start gap-3 rounded-2xl border-[3px] p-3 text-fg no-underline ${
     unread ? "border-ink bg-panel shadow-hard-sm" : "border-transparent bg-panel/50"
   }`;
 
@@ -79,7 +79,7 @@ function NotificationRow({ notification: n }: { notification: AppNotification })
 const kindStyle: Record<string, string> = {
   award: "bg-yellow",
   round_settled: "bg-lime",
-  lineup_over_budget: "bg-pink",
+  lineup_over_budget: "bg-live",
 };
 
 /** Ícone quando a notificação não tem uma pessoa por trás (prêmio, rodada). */

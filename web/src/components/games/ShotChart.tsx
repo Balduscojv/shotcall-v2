@@ -16,7 +16,7 @@ function HalfCourt({ mirror }: { mirror?: boolean }) {
       <circle cx="190" cy="250" r="60" />
       <path d="M0 30 H140 A237.5 237.5 0 0 1 140 470 H0" />
       <line x1="40" y1="220" x2="40" y2="280" />
-      <circle cx="52.5" cy="250" r="7.5" stroke="var(--color-orange)" strokeOpacity="1" strokeWidth="4" />
+      <circle cx="52.5" cy="250" r="7.5" stroke="var(--color-flame)" strokeOpacity="1" strokeWidth="4" />
     </g>
   );
 }
@@ -32,7 +32,7 @@ export function ShotChart({ shots, home, away, periods }: { shots: Shot[]; home:
   const made = visible.filter((s) => s.made).length;
 
   const chip = (active: boolean) =>
-    `h-9 rounded-full px-3.5 text-[13px] ${active ? "border-2 border-ink bg-orange font-extrabold text-ink" : "bg-surface font-bold text-chalk hover:bg-panel"}`;
+    `h-9 rounded-full px-3.5 text-[13px] ${active ? "border-2 border-ink bg-brand font-extrabold text-ink" : "bg-surface font-bold text-fg hover:bg-panel"}`;
 
   return (
     <section aria-labelledby="h-lancamentos" className="flex min-w-0 flex-col gap-3">
@@ -65,7 +65,7 @@ export function ShotChart({ shots, home, away, periods }: { shots: Shot[]; home:
             return s.made ? (
               <circle key={s.n} cx={cx} cy={cy} r="9" fill="var(--color-lime)" stroke="var(--color-ink)" strokeWidth="2.5" />
             ) : (
-              <circle key={s.n} cx={cx} cy={cy} r="8" fill="none" stroke="var(--color-pink)" strokeWidth="3.5" />
+              <circle key={s.n} cx={cx} cy={cy} r="8" fill="none" stroke="var(--color-live)" strokeWidth="3.5" />
             );
           })}
         </svg>

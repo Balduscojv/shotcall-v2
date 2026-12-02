@@ -12,7 +12,7 @@ export const metadata = { title: "Editar prêmio" };
 export default function EditAwardPage({ params }: PageProps<"/admin/premios/[key]">) {
   return (
     <div className="flex flex-col gap-6 px-4 pt-6 sm:px-0">
-      <Link href="/admin/premios" className="self-start text-sm font-bold text-muted no-underline hover:text-chalk">
+      <Link href="/admin/premios" className="self-start text-sm font-bold text-muted no-underline hover:text-fg">
         ← Prêmios
       </Link>
       <Suspense fallback={<TabSkeleton />}>

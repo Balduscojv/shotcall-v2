@@ -68,12 +68,12 @@ export function TeamDuel({ game }: { game: GameDetail }) {
             <li key={row.label} className="flex flex-col gap-1.5">
               <div className="grid grid-cols-[1fr_auto_1fr] items-baseline gap-2 tabular-nums">
                 <span className="flex items-baseline gap-1.5">
-                  <span className={`text-lg leading-none ${better === "away" ? "font-extrabold text-chalk" : "font-bold text-muted"}`}>{aMain}</span>
+                  <span className={`text-lg leading-none ${better === "away" ? "font-extrabold text-fg" : "font-bold text-muted"}`}>{aMain}</span>
                   {aSub && <span className="text-xs text-subtle">{aSub}</span>}
                 </span>
                 <span className="text-center text-xs font-bold tracking-wide text-subtle uppercase">{row.label}</span>
                 <span className="flex flex-row-reverse items-baseline gap-1.5">
-                  <span className={`text-lg leading-none ${better === "home" ? "font-extrabold text-chalk" : "font-bold text-muted"}`}>{hMain}</span>
+                  <span className={`text-lg leading-none ${better === "home" ? "font-extrabold text-fg" : "font-bold text-muted"}`}>{hMain}</span>
                   {hSub && <span className="text-xs text-subtle">{hSub}</span>}
                 </span>
               </div>

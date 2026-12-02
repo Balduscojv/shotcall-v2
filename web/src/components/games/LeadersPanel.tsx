@@ -12,7 +12,7 @@ function Line({ team, leader, best }: { team: Team; leader: Leader; best: boolea
     <div className="flex items-center gap-3">
       <span className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: teamAccent(team) }} aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className={`truncate text-[15px] leading-tight ${best ? "font-extrabold text-chalk" : "font-bold text-muted"}`}>
+        <span className={`truncate text-[15px] leading-tight ${best ? "font-extrabold text-fg" : "font-bold text-muted"}`}>
           {leader?.name ?? "—"}
         </span>
         <span className="font-display text-[11px] text-subtle">{team.tricode}</span>

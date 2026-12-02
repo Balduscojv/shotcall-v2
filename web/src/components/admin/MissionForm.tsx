@@ -159,7 +159,7 @@ export function MissionForm({
               setConditionKey(e.target.value);
               setParams({});
             }}
-            className="h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 text-base font-semibold text-chalk outline-none focus:border-cyan"
+            className="h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 text-base font-semibold text-fg outline-none focus:border-link"
           >
             {conditions.map((c) => (
               <option key={c.key} value={c.key}>
@@ -193,7 +193,7 @@ export function MissionForm({
               {err("rewards") ?? "Marque os prêmios que a missão libera. Quem cumprir ganha todos."}
             </p>
           </div>
-          <Link href="/admin/premios/novo" target="_blank" className="text-sm font-bold text-cyan underline">
+          <Link href="/admin/premios/novo" target="_blank" className="text-sm font-bold text-link underline">
             Criar prêmio novo ↗
           </Link>
         </div>
@@ -345,7 +345,7 @@ function ParamInput({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-erro` : undefined}
-          className="h-12 rounded-xl border-2 border-ink bg-surface px-3 font-semibold text-chalk focus:border-cyan"
+          className="h-12 rounded-xl border-2 border-ink bg-surface px-3 font-semibold text-fg focus:border-link"
         >
           {p.options?.map((o) => (
             <option key={o.value} value={o.value}>

@@ -28,7 +28,7 @@ export function Field({ label, name, error, hint, prefix, id, ...input }: Props)
           name={name}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`h-full w-full min-w-0 bg-transparent text-base font-semibold text-chalk outline-none placeholder:text-subtle/70 ${
+          className={`h-full w-full min-w-0 bg-transparent text-base font-semibold text-fg outline-none placeholder:text-subtle/70 ${
             prefix ? "pr-4 pl-1" : "px-4"
           }`}
           {...input}
@@ -49,7 +49,7 @@ export function Field({ label, name, error, hint, prefix, id, ...input }: Props)
 
 export function FormAlert({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="rounded-xl border-2 border-ink bg-pink px-4 py-3 text-sm font-bold text-ink shadow-hard-sm">
+    <p role="alert" className="rounded-xl border-2 border-ink bg-live px-4 py-3 text-sm font-bold text-on-live shadow-hard-sm">
       {children}
     </p>
   );

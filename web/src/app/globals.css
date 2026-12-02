@@ -1,23 +1,50 @@
 @import "tailwindcss";
 
-/* Identidade do canvas ShotCall: quadra de rua à noite, contorno preto grosso e sombra chapada. */
+/* Identidade do ClutchCall: quadra de rua à noite, contorno preto grosso e sombra chapada.
+   As cores são por PAPEL, não por nome de cor, para o tema claro poder trocá-las (veja :root[data-theme="light"]). */
 @theme {
-  --color-ink: #0a0a0a;
+  /* Neutros: trocam entre o tema escuro e o claro. */
+  --color-ink: #0a0a0a; /* contorno, sombra chapada e texto sobre preenchimento vivo */
   --color-ground: #0d0e12;
   --color-fence: #121319;
   --color-panel: #17191f;
   --color-surface: #22252e;
-  --color-chalk: #f6f4ee;
+  --color-chalk: #f6f4ee; /* preenchimento claro (pílulas, botões de seta) */
+  --color-fg: #f6f4ee; /* texto principal */
   --color-muted: #c9ccd6;
   --color-subtle: #9aa0b2;
+  --color-paper: #f6f4ee; /* texto claro que NÃO troca: sobre cores de time, fichas pretas, molduras */
 
-  --color-orange: #ff5a1f;
-  --color-pink: #ff3d7f;
-  --color-purple: #8b5cf6;
+  /* Marca e modos. No escuro Shot calls é laranja e Fantasy é roxo; no claro eles trocam. */
+  --color-brand: #ff7a1a;
+  --color-on-brand: #0a0a0a;
+  --color-shot: #ff7a1a;
+  --color-on-shot: #0a0a0a;
+  --color-fantasy: #8b5cf6;
+  --color-on-fantasy: #0a0a0a;
+  --color-leagues: #22d3ee;
+  --color-boost: #8b5cf6;
+  --color-boost-end: #ff7a1a;
+  --color-boost-bg: #1c1730;
+  --color-boost-text: #c4b5fd;
+  --color-court: #231c3d;
+  --color-toggle-ball: #ff7a1a;
+  --color-toggle-frame: #e5283a;
+
+  /* Estados. */
+  --color-live: #e5283a; /* ao vivo, notificação, perdeu posição (preenchimento) */
+  --color-on-live: #0a0a0a;
+  --color-good: #c6ff3d; /* acerto, valor subindo (texto) */
+  --color-link: #22d3ee; /* link e foco (texto) */
+  --color-danger: #ff6b6b; /* erro e valor caindo (texto) */
+
+  /* Fixas nos dois temas. */
   --color-lime: #c6ff3d;
   --color-cyan: #22d3ee;
   --color-yellow: #ffc83d;
-  --color-danger: #ff6b6b;
+  --color-flame: #ff7a1a;
+  --color-bronze: #d9822b;
+  --color-pink: #ff3d7f; /* só cosméticos (lib/cosmetics.ts) */
 
   /* Raridade dos prêmios: Comum, Raro, Épico e Exclusivo (chave LEGENDARY), este em ouro. */
   --color-common: #10b981;
@@ -56,7 +83,7 @@
   }
   @keyframes on-fire {
     0%, 100% { box-shadow: 0 0 0 3px var(--color-yellow), 0 0 18px rgba(255, 200, 61, 0.6); }
-    50% { box-shadow: 0 0 0 3px var(--color-orange), 0 0 30px rgba(255, 90, 31, 0.9); }
+    50% { box-shadow: 0 0 0 3px var(--color-flame), 0 0 30px rgba(255, 122, 26, 0.9); }
   }
 
   @keyframes pulse-dot {
@@ -79,17 +106,69 @@
   }
 }
 
+/* Texturas e gradiente da marca: variáveis comuns porque não são cores de utilitário. */
+:root {
+  --dot-a: rgba(255, 255, 255, 0.035);
+  --dot-b: rgba(255, 255, 255, 0.025);
+  --fence-line: rgba(246, 244, 238, 0.06);
+  --hype-from: #ff7a1a;
+  --hype-to: #e5283a;
+}
+
+/* Tema claro: aplicado por data-theme="light" no <html> (veja ThemeToggle). Só vale na área logada. */
+:root[data-theme="light"] {
+  --color-ink: #1b1530;
+  --color-ground: #f6f4fc;
+  --color-fence: #ede9f9;
+  --color-panel: #ffffff;
+  --color-surface: #e7e2f6;
+  --color-chalk: #ffffff;
+  --color-fg: #1b1530;
+  --color-muted: #4b4566;
+  --color-subtle: #6b6486;
+
+  --color-brand: #6d3fe0;
+  --color-on-brand: #ffffff;
+  --color-shot: #6d3fe0;
+  --color-on-shot: #ffffff;
+  --color-fantasy: #e8620c;
+  --color-on-fantasy: #1b1530;
+  --color-boost: #6d3fe0;
+  --color-boost-end: #a855f7;
+  --color-boost-bg: #efe9ff;
+  --color-boost-text: #6d3fe0;
+  --color-court: #ffe3c8;
+  --color-toggle-ball: #a855f7;
+  --color-toggle-frame: #4c1d95;
+
+  --color-live: #dc2626;
+  --color-on-live: #ffffff;
+  --color-good: #15803d;
+  --color-link: #0e7490;
+  --color-danger: #dc2626;
+  --color-bronze: #e3924a;
+
+  --dot-a: rgba(27, 21, 48, 0.05);
+  --dot-b: rgba(27, 21, 48, 0.035);
+  --fence-line: rgba(27, 21, 48, 0.07);
+  --hype-from: #6d3fe0;
+  --hype-to: #a855f7;
+}
+
 @layer base {
   html {
     color-scheme: dark;
   }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
   body {
     background-color: var(--color-ground);
-    color: var(--color-chalk);
+    color: var(--color-fg);
     font-family: var(--font-sans);
   }
   :focus-visible {
-    outline: 3px solid var(--color-cyan);
+    outline: 3px solid var(--color-link);
     outline-offset: 2px;
   }
 }
@@ -97,8 +176,8 @@
 @utility concrete {
   background-color: var(--color-ground);
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px),
-    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1.2px);
+    radial-gradient(var(--dot-a) 1px, transparent 1.2px),
+    radial-gradient(var(--dot-b) 1px, transparent 1.2px);
   background-size: 7px 7px, 13px 13px;
   background-position: 0 0, 3px 5px;
 }
@@ -106,12 +185,12 @@
 @utility fence {
   background-color: var(--color-fence);
   background-image:
-    repeating-linear-gradient(45deg, rgba(246, 244, 238, 0.06) 0 2px, transparent 2px 24px),
-    repeating-linear-gradient(-45deg, rgba(246, 244, 238, 0.06) 0 2px, transparent 2px 24px);
+    repeating-linear-gradient(45deg, var(--fence-line) 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(-45deg, var(--fence-line) 0 2px, transparent 2px 24px);
 }
 
 @utility bg-hype {
-  background-image: linear-gradient(100deg, var(--color-orange), var(--color-pink) 60%, var(--color-purple));
+  background-image: linear-gradient(100deg, var(--hype-from), var(--hype-to));
 }
 
 /* Banners-prêmio (web/src/lib/cosmetics.ts). A grade da quadra fica por cima da cor. */
@@ -238,19 +317,19 @@
     linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
     conic-gradient(
       transparent 0 70.5deg,
-      var(--color-chalk) 70.5deg 73.5deg, transparent 73.5deg 82.5deg,
-      var(--color-chalk) 82.5deg 85.5deg, transparent 85.5deg 94.5deg,
-      var(--color-chalk) 94.5deg 97.5deg, transparent 97.5deg 106.5deg,
-      var(--color-chalk) 106.5deg 109.5deg, transparent 109.5deg 250.5deg,
-      var(--color-chalk) 250.5deg 253.5deg, transparent 253.5deg 262.5deg,
-      var(--color-chalk) 262.5deg 265.5deg, transparent 265.5deg 274.5deg,
-      var(--color-chalk) 274.5deg 277.5deg, transparent 277.5deg 286.5deg,
-      var(--color-chalk) 286.5deg 289.5deg, transparent 289.5deg
+      var(--color-paper) 70.5deg 73.5deg, transparent 73.5deg 82.5deg,
+      var(--color-paper) 82.5deg 85.5deg, transparent 85.5deg 94.5deg,
+      var(--color-paper) 94.5deg 97.5deg, transparent 97.5deg 106.5deg,
+      var(--color-paper) 106.5deg 109.5deg, transparent 109.5deg 250.5deg,
+      var(--color-paper) 250.5deg 253.5deg, transparent 253.5deg 262.5deg,
+      var(--color-paper) 262.5deg 265.5deg, transparent 265.5deg 274.5deg,
+      var(--color-paper) 274.5deg 277.5deg, transparent 277.5deg 286.5deg,
+      var(--color-paper) 286.5deg 289.5deg, transparent 289.5deg
     ) border-box,
     radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 1.1px) 0 0 / 3px 3px border-box,
     linear-gradient(#2456c9, #1b3f99) border-box;
   box-shadow:
-    0 0 0 1.5px var(--color-chalk),
+    0 0 0 1.5px var(--color-paper),
     0 0 0 3px var(--color-ink),
     inset 0 0 0 1.5px var(--color-ink);
 }
@@ -322,3 +401,16 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Toggle de tema: a bola faz o arco e cai na cesta (claro); o inverso ao voltar. */
+.theme-ball { transform: translate(0, 0); }
+.theme-ball[data-light="true"] { transform: translate(88px, 6px); }
+.theme-net { transform-box: fill-box; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle[data-anim] .theme-ball { animation: ball-out 0.8s ease-in-out; }
+  .theme-toggle[data-anim] .theme-ball[data-light="true"] { animation: ball-in 0.9s ease-in-out; }
+  .theme-toggle[data-anim] .theme-net[data-light="true"] { animation: net-swish 0.9s ease-out; }
+}
+@keyframes ball-in { 0% { transform: translate(0, 0); } 30% { transform: translate(30px, -14px); } 55% { transform: translate(62px, -18px); } 75% { transform: translate(88px, -8px); } 90% { transform: translate(88px, 10px); } 100% { transform: translate(88px, 6px); } }
+@keyframes ball-out { 0% { transform: translate(88px, 6px); } 20% { transform: translate(88px, -8px); } 45% { transform: translate(62px, -18px); } 70% { transform: translate(30px, -14px); } 100% { transform: translate(0, 0); } }
+@keyframes net-swish { 0%, 65% { transform: scaleY(1); } 78% { transform: scaleY(1.22); } 90% { transform: scaleY(0.94); } 100% { transform: scaleY(1); } }

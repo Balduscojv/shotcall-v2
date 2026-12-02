@@ -12,7 +12,7 @@ export const metadata = { title: "Editar missão" };
 export default function EditMissionPage({ params }: PageProps<"/admin/missoes/[id]">) {
   return (
     <div className="flex flex-col gap-6 px-4 pt-6 sm:px-0">
-      <Link href="/admin/missoes" className="self-start text-sm font-bold text-muted no-underline hover:text-chalk">
+      <Link href="/admin/missoes" className="self-start text-sm font-bold text-muted no-underline hover:text-fg">
         ← Missões
       </Link>
       <Suspense fallback={<TabSkeleton />}>

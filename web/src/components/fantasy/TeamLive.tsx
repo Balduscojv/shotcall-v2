@@ -24,7 +24,7 @@ export function TeamLive({ team, round, multiplier }: { team: FantasyTeam; round
               <PlayerPhoto id={p.id} name={p.name} team={p.team} size={48} />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex items-center gap-2 truncate font-bold">
-                  <Link href={`/jogadores/${p.id}`} className="truncate text-chalk no-underline hover:text-cyan">
+                  <Link href={`/jogadores/${p.id}`} className="truncate text-fg no-underline hover:text-link">
                     {p.name}
                   </Link>
                   {p.cestinha && (
@@ -33,13 +33,13 @@ export function TeamLive({ team, round, multiplier }: { team: FantasyTeam; round
                       {multiplier}X
                     </span>
                   )}
-                  {p.live && <span className="size-2 animate-pulse-dot rounded-full bg-pink" aria-label="jogando agora" />}
+                  {p.live && <span className="size-2 animate-pulse-dot rounded-full bg-live" aria-label="jogando agora" />}
                 </span>
                 <span className="text-xs text-subtle">
                   {p.team?.tricode} · {roleOf(p)} · {roleLabel[roleOf(p)]} · {p.games_played}/{p.games_in_round} jogos
                 </span>
               </span>
-              <span className={`font-score text-3xl leading-none tabular-nums ${p.cestinha ? "text-yellow" : "text-chalk"}`}>{fpoints(p.points)}</span>
+              <span className={`font-score text-3xl leading-none tabular-nums ${p.cestinha ? "text-yellow" : "text-fg"}`}>{fpoints(p.points)}</span>
             </li>
           ))}
         </ul>

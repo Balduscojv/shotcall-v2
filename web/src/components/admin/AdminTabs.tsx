@@ -30,7 +30,7 @@ function Tabs({ pathname }: { pathname: string }) {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={`inline-flex h-11 items-center rounded-full border-2 px-5 text-[15px] font-extrabold no-underline transition-colors ${
-              active ? "border-ink bg-lime text-ink shadow-hard-sm" : "border-surface text-chalk hover:border-chalk"
+              active ? "border-ink bg-lime text-ink shadow-hard-sm" : "border-surface text-fg hover:border-fg"
             }`}
           >
             {tab.label}

@@ -53,7 +53,7 @@ export function RoleSelect({ handle, name, current }: { handle: string; name: st
             setRole(e.target.value as UserRole);
             setMessage(null);
           }}
-          className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-bold text-chalk outline-none focus:border-cyan disabled:opacity-60"
+          className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-bold text-fg outline-none focus:border-link disabled:opacity-60"
         >
           {roles.map((r) => (
             <option key={r} value={r}>
@@ -73,7 +73,7 @@ export function RoleSelect({ handle, name, current }: { handle: string; name: st
         )}
       </div>
       {message && (
-        <p role="status" className={`text-sm font-bold ${message.ok ? "text-lime" : "text-danger"}`}>
+        <p role="status" className={`text-sm font-bold ${message.ok ? "text-good" : "text-danger"}`}>
           {message.text}
         </p>
       )}

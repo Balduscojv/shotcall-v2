@@ -7,18 +7,22 @@ import { LogoutButton } from "@/components/auth/LogoutButton";
 import { VerifyEmailBanner } from "@/components/auth/VerifyEmailBanner";
 import { NotificationBell, NotificationBellStatic } from "@/components/notifications/NotificationBell";
 import { ProfileNavLink, ProfileNavLinkStatic } from "@/components/profile/ProfileNavLink";
+import { ThemeScope } from "@/components/theme/ThemeScope";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
-const navLink = "inline-flex h-11 items-center px-2 font-bold whitespace-nowrap text-chalk no-underline hover:text-lime sm:px-3";
+const navLink = "inline-flex h-11 items-center px-2 font-bold whitespace-nowrap text-fg no-underline hover:text-brand sm:px-3";
 
 /** Moldura da área logada. Não lê a sessão, então entra no shell estático e abre na hora. */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <ThemeScope />
       <header className="fence border-b-[3px] border-ink">
         {/* No celular: logo e Sair na primeira linha, o menu na segunda. No computador, tudo numa linha. */}
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 sm:px-6">
           <Logo href="/perfil" />
           <div className="flex items-center gap-1 sm:order-last">
+            <ThemeToggle />
             <Suspense fallback={<NotificationBellStatic />}>
               <NotificationBell />
             </Suspense>

@@ -48,7 +48,7 @@ export function Standings({ slug, standings }: { slug: string; standings: Standi
               href={href(slug, { board: b, period })}
               aria-current={b === board ? "page" : undefined}
               className={`flex h-10 items-center justify-center rounded-full text-sm font-extrabold no-underline ${
-                b === board ? "border-2 border-ink bg-purple text-ink" : "text-muted hover:text-chalk"
+                b === board ? "border-2 border-ink bg-fantasy text-on-fantasy" : "text-muted hover:text-fg"
               }`}
             >
               {boardLabel[b]}
@@ -66,7 +66,7 @@ export function Standings({ slug, standings }: { slug: string; standings: Standi
                 href={href(slug, { board, period: p })}
                 aria-current={p === period ? "page" : undefined}
                 className={`inline-flex h-9 items-center rounded-full px-4 text-sm font-extrabold no-underline ${
-                  p === period ? "border-2 border-chalk text-chalk" : "bg-surface text-muted hover:text-chalk"
+                  p === period ? "border-2 border-fg text-fg" : "bg-surface text-muted hover:text-fg"
                 }`}
               >
                 {periodLabel[p]}
@@ -129,7 +129,7 @@ function RoundStepper({ slug, board, period, number, rounds }: Query & { number:
   const i = rounds.indexOf(number);
   const prev = rounds[i - 1];
   const next = rounds[i + 1];
-  const arrow = "inline-flex size-9 items-center justify-center rounded-full bg-surface font-extrabold text-chalk no-underline hover:bg-chalk hover:text-ink";
+  const arrow = "inline-flex size-9 items-center justify-center rounded-full bg-surface font-extrabold text-fg no-underline hover:bg-fg hover:text-ground";
 
   return (
     <div className="flex items-center gap-2">
@@ -153,9 +153,9 @@ function RoundStepper({ slug, board, period, number, rounds }: Query & { number:
 }
 
 const podiumLook = {
-  1: { block: "h-28 bg-[linear-gradient(160deg,var(--color-yellow),var(--color-orange))]", ring: "#FFC83D", num: "text-4xl" },
+  1: { block: "h-28 bg-[linear-gradient(160deg,var(--color-yellow),var(--color-flame))]", ring: "#FFC83D", num: "text-4xl" },
   2: { block: "h-20 bg-[#C9D1DC]", ring: "#C9D1DC", num: "text-3xl" },
-  3: { block: "h-16 bg-orange", ring: "#FF5A1F", num: "text-2xl" },
+  3: { block: "h-16 bg-brand", ring: "#FF5A1F", num: "text-2xl" },
 } as const;
 
 function Podium({ rows, board }: { rows: StandingRow[]; board: StandingsBoard }) {
@@ -174,11 +174,11 @@ function Podium({ rows, board }: { rows: StandingRow[]; board: StandingsBoard })
                 <path d="M4 28h32M6 28 3 6l10 8 7-12 7 12 10-8-3 22" fill="#FFC83D" stroke="#0A0A0A" strokeWidth="2.5" strokeLinejoin="round" />
               </svg>
             )}
-            <Link href={`/u/${row.user.handle}`} className="flex max-w-full flex-col items-center gap-1 text-chalk no-underline">
+            <Link href={`/u/${row.user.handle}`} className="flex max-w-full flex-col items-center gap-1 text-fg no-underline">
               <span className="rounded-full p-0.5" style={{ background: look.ring }}>
                 <Avatar user={row.user} size={place === 1 ? "md" : "sm"} />
               </span>
-              <strong className={`max-w-full truncate text-sm ${row.is_me ? "text-lime" : ""}`}>
+              <strong className={`max-w-full truncate text-sm ${row.is_me ? "text-good" : ""}`}>
                 {row.is_me ? "Você" : `@${row.user.handle}`}
               </strong>
             </Link>
@@ -202,9 +202,9 @@ function Move({ move, onLime }: { move: number | null; onLime: boolean }) {
   if (move === null) return <span className="w-8" />;
   if (move === 0) return <span className={`${base} ${onLime ? "" : "text-subtle"}`}>–<span className="sr-only"> manteve a posição</span></span>;
   return move > 0 ? (
-    <span className={`${base} ${onLime ? "" : "text-lime"}`}>▲{move}<span className="sr-only"> subiu</span></span>
+    <span className={`${base} ${onLime ? "" : "text-good"}`}>▲{move}<span className="sr-only"> subiu</span></span>
   ) : (
-    <span className={`${base} ${onLime ? "" : "text-pink"}`}>▼{-move}<span className="sr-only"> caiu</span></span>
+    <span className={`${base} ${onLime ? "" : "text-danger"}`}>▼{-move}<span className="sr-only"> caiu</span></span>
   );
 }
 
@@ -220,9 +220,9 @@ function RankRow({ row, board, highlight = false, label }: { row: StandingRow; b
       <Avatar user={row.user} size="xs" />
       <Link
         href={`/u/${row.user.handle}`}
-        className={`min-w-0 flex-1 truncate text-sm font-extrabold no-underline ${highlight ? "text-ink hover:text-ink" : "text-chalk"}`}
+        className={`min-w-0 flex-1 truncate text-sm font-extrabold no-underline ${highlight ? "text-ink hover:text-ink" : "text-fg"}`}
       >
-        {label ?? (row.is_me ? "Você" : <>{row.user.name} <span className={highlight ? "" : "text-cyan"}>@{row.user.handle}</span></>)}
+        {label ?? (row.is_me ? "Você" : <>{row.user.name} <span className={highlight ? "" : "text-link"}>@{row.user.handle}</span></>)}
       </Link>
       <Move move={row.move} onLime={highlight} />
       <span className="min-w-16 text-right font-score text-xl">{formatScore(board, row.score)}</span>

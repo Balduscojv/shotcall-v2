@@ -55,7 +55,7 @@ export function JoinByCodeForm() {
           placeholder="K7Q2XP"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "league-code-erro" : undefined}
-          className="h-11 w-36 rounded-full border-2 border-ink bg-surface px-4 text-center font-score text-xl tracking-[0.2em] text-chalk outline-none placeholder:text-subtle/50 focus:border-cyan"
+          className="h-11 w-36 rounded-full border-2 border-ink bg-surface px-4 text-center font-score text-xl tracking-[0.2em] text-fg outline-none placeholder:text-subtle/50 focus:border-link"
         />
         <button type="submit" disabled={pending || code.length !== 6} className={buttonClass("primary")}>
           {pending ? "Entrando…" : "Entrar"}
@@ -101,7 +101,7 @@ export function PublicLeagueSearch() {
           value={term}
           onChange={(e) => setTerm(e.target.value)}
           placeholder="Liga do bairro"
-          className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-chalk outline-none placeholder:text-subtle/70 focus:border-cyan"
+          className="h-11 rounded-full border-2 border-ink bg-surface px-4 font-semibold text-fg outline-none placeholder:text-subtle/70 focus:border-link"
         />
       </div>
       <div aria-live="polite">
@@ -141,7 +141,7 @@ function PublicLeagueRow({ league }: { league: PublicLeague }) {
 
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-2xl bg-panel p-3">
-      <Link href={`/ligas/${league.slug}`} className="flex min-w-0 flex-1 basis-48 items-center gap-3 text-chalk no-underline">
+      <Link href={`/ligas/${league.slug}`} className="flex min-w-0 flex-1 basis-48 items-center gap-3 text-fg no-underline">
         <LeagueCrest name={league.name} color={league.color} size="sm" />
         <span className="flex min-w-0 flex-col">
           <span className="truncate font-extrabold">{league.name}</span>
@@ -152,7 +152,7 @@ function PublicLeagueRow({ league }: { league: PublicLeague }) {
       </Link>
       <div className="flex flex-col items-end gap-1">
         {league.is_member ? (
-          <span className="px-3 text-sm font-extrabold text-lime">Você está nela</span>
+          <span className="px-3 text-sm font-extrabold text-good">Você está nela</span>
         ) : full ? (
           <span className="px-3 text-sm font-bold text-subtle">Cheia</span>
         ) : (
@@ -243,7 +243,7 @@ export function LeagueForm({ league }: { league?: LeagueFormValues & { slug: str
             rows={3}
             placeholder="Quem perder paga o churrasco."
             aria-describedby="f-description-dica"
-            className="rounded-xl border-2 border-ink bg-surface px-4 py-3 font-semibold text-chalk outline-none placeholder:text-subtle/70 focus:border-cyan"
+            className="rounded-xl border-2 border-ink bg-surface px-4 py-3 font-semibold text-fg outline-none placeholder:text-subtle/70 focus:border-link"
           />
           <p id="f-description-dica" className="text-sm text-subtle">
             {fieldError("description") ?? `${description.length} de 200`}
@@ -257,7 +257,7 @@ export function LeagueForm({ league }: { league?: LeagueFormValues & { slug: str
               <label key={c} className="cursor-pointer">
                 <input type="radio" name="color" value={c} checked={color === c} onChange={() => setColor(c)} className="peer sr-only" />
                 <span
-                  className="block size-11 rounded-full border-[3px] border-ink outline-offset-2 peer-checked:outline-3 peer-checked:outline-chalk peer-focus-visible:outline-3 peer-focus-visible:outline-cyan"
+                  className="block size-11 rounded-full border-[3px] border-ink outline-offset-2 peer-checked:outline-3 peer-checked:outline-fg peer-focus-visible:outline-3 peer-focus-visible:outline-cyan"
                   style={{ background: c }}
                 />
                 <span className="sr-only">{c}</span>
@@ -373,7 +373,7 @@ export function InvitePanel({ slug, code: initial, canRegenerate }: { slug: stri
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-xl border-2 border-ink bg-ink px-4 py-2 font-score text-3xl tracking-[0.25em] text-lime select-all">{code}</span>
+        <span className="rounded-xl border-2 border-ink bg-ink px-4 py-2 font-score text-3xl tracking-[0.25em] text-good select-all">{code}</span>
         <button type="button" onClick={() => copy("code")} className={buttonClass("outline", "md", "px-4")}>
           {copied === "code" ? "Copiado!" : "Copiar código"}
         </button>
@@ -507,7 +507,7 @@ export function MemberControls({
             value={member.league_role}
             disabled={pending}
             onChange={(e) => changeRole(e.target.value as LeagueRole)}
-            className="h-10 rounded-full border-2 border-surface bg-panel px-3 text-sm font-bold text-chalk focus:border-cyan"
+            className="h-10 rounded-full border-2 border-surface bg-panel px-3 text-sm font-bold text-fg focus:border-link"
           >
             <option value="MEMBER">Membro</option>
             <option value="ADMIN">Admin</option>

@@ -26,7 +26,7 @@ const statusBadge: Record<string, [string, string]> = {
   LOCKED: ["MERCADO FECHADO", "bg-chalk"],
   SETTLING: ["APURANDO", "bg-yellow"],
   SETTLED: ["RODADA APURADA", "bg-cyan"],
-  UPCOMING: ["EM BREVE", "bg-surface text-chalk"],
+  UPCOMING: ["EM BREVE", "bg-surface text-fg"],
 };
 
 async function MyTeam() {

@@ -8,7 +8,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang="pt-BR">
       <body className="concrete min-h-dvh">
-        <title>Erro · ShotCall</title>
+        <title>Erro · ClutchCall</title>
         <ErrorScreen error={error} retry={retry} />
       </body>
     </html>

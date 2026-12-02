@@ -33,7 +33,7 @@ export function CosmeticPreview({ cosmetic, initials = "SC" }: { cosmetic: Previ
     return (
       <div className="flex aspect-[1200/280] w-full items-center justify-center rounded-xl border-2 border-ink bg-ground" aria-hidden="true">
         <span
-          className={`relative inline-flex items-center justify-center rounded-full bg-surface font-display text-chalk ${
+          className={`relative inline-flex items-center justify-center rounded-full bg-surface font-display text-fg ${
             art ? "size-9 border-[3px] text-xs" : "size-12 border-4 text-base"
           } ${look.className}`}
           style={look.style}
@@ -47,7 +47,7 @@ export function CosmeticPreview({ cosmetic, initials = "SC" }: { cosmetic: Previ
 
   return (
     <div className="flex aspect-[1200/280] w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-ground" aria-hidden="true">
-      <span className="text-sm font-extrabold text-cyan">@voce</span>
+      <span className="text-sm font-extrabold text-link">@voce</span>
       <TitleBadge title={cosmetic} />
     </div>
   );

@@ -16,21 +16,21 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="absolute top-0 right-[12%] animate-bounce-ball">
             <Ball size={64} stroke={4} />
           </div>
-          <span className="inline-flex -rotate-2 items-center gap-2 self-start rounded-lg border-2 border-ink bg-pink px-3 py-1.5 font-display text-[13px] text-ink shadow-hard-sm">
+          <span className="inline-flex -rotate-2 items-center gap-2 self-start rounded-lg border-2 border-ink bg-live px-3 py-1.5 font-display text-[13px] text-on-live shadow-hard-sm">
             <span className="size-2 animate-pulse-dot rounded-full bg-ink" />
             TEMPORADA 2026-27 ROLANDO
           </span>
           <p className="font-display text-[clamp(44px,5.5vw,76px)] leading-[0.95]">
             CRAVA O<br />
-            <span className="text-orange">PALPITE.</span>
+            <span className="text-brand">PALPITE.</span>
           </p>
           <ul className="flex flex-col gap-3 text-lg font-semibold text-muted">
             <li className="flex items-center gap-3">
-              <span className="size-3 rounded-full border-2 border-ink bg-orange" />
+              <span className="size-3 rounded-full border-2 border-ink bg-brand" />
               Shot calls por jogo, semana e temporada
             </li>
             <li className="flex items-center gap-3">
-              <span className="size-3 rounded-full border-2 border-ink bg-purple" />
+              <span className="size-3 rounded-full border-2 border-ink bg-fantasy" />
               Fantasy com F$ 100 e Cestinha em dobro
             </li>
             <li className="flex items-center gap-3">
@@ -38,7 +38,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               Ligas com até 20 amigos
             </li>
           </ul>
-          <p className="origin-left -rotate-1 font-marker text-xl text-lime">
+          <p className="origin-left -rotate-1 font-marker text-xl text-good">
             Sem dinheiro em jogo. Só moral e cosmético raro.
           </p>
         </aside>

@@ -15,13 +15,13 @@ export function BoostCard({ boost, basePoints }: { boost: ShotCallBoost | null; 
   const capped = !!boost && boost.raw > boost.cap;
 
   return (
-    <section aria-labelledby="h-boost" className="flex flex-col gap-2.5 rounded-2xl border-2 border-purple/60 bg-[#1C1730] px-4 py-3">
+    <section aria-labelledby="h-boost" className="flex flex-col gap-2.5 rounded-2xl border-2 border-boost/60 bg-boost-bg px-4 py-3">
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="h-boost" className="font-display text-sm">BOOST DE PALPITES</h2>
-        <span className="font-score text-3xl leading-none text-[#C4B5FD]">+{pct(value)}</span>
+        <span className="font-score text-3xl leading-none text-boost-text">+{pct(value)}</span>
       </div>
       <div className="h-2.5 overflow-hidden rounded-full bg-surface" aria-hidden="true">
-        <div className="h-full rounded-full bg-gradient-to-r from-purple to-pink" style={{ width: `${Math.min(100, (value / cap) * 100)}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-boost to-boost-end" style={{ width: `${Math.min(100, (value / cap) * 100)}%` }} />
       </div>
       <p className="text-sm text-muted">
         {boost && boost.calls > 0 ? (
@@ -32,18 +32,18 @@ export function BoostCard({ boost, basePoints }: { boost: ShotCallBoost | null; 
             {basePoints !== undefined && value > 0 && (
               <>
                 {" "}
-                Vale <strong className="text-chalk">+{fpoints(basePoints * value)}</strong> pontos agora.
+                Vale <strong className="text-fg">+{fpoints(basePoints * value)}</strong> pontos agora.
               </>
             )}
           </>
         ) : (
           <>
-            Acerte palpites nos jogos da rodada para multiplicar os pontos do time: vencedor <strong className="text-chalk">+1%</strong>, margem{" "}
-            <strong className="text-chalk">+2%</strong>, MVP do jogo <strong className="text-chalk">+3%</strong>, até +{pct(cap)}.
+            Acerte palpites nos jogos da rodada para multiplicar os pontos do time: vencedor <strong className="text-fg">+1%</strong>, margem{" "}
+            <strong className="text-fg">+2%</strong>, MVP do jogo <strong className="text-fg">+3%</strong>, até +{pct(cap)}.
           </>
         )}
       </p>
-      <Link href="/jogos" className="self-start text-sm font-bold text-cyan no-underline hover:text-lime">
+      <Link href="/jogos" className="self-start text-sm font-bold text-link no-underline hover:text-brand">
         Palpitar nos jogos →
       </Link>
     </section>

@@ -35,7 +35,7 @@ function useSubmit() {
 const googleHint = (
   <>
     Entrou com o Google e nunca criou senha?{" "}
-    <Link href="/esqueci-senha" className="font-bold text-cyan">
+    <Link href="/esqueci-senha" className="font-bold text-link">
       Crie uma aqui
     </Link>
     .
@@ -44,7 +44,7 @@ const googleHint = (
 
 function Saved({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="text-sm font-bold text-lime">
+    <p role="status" className="text-sm font-bold text-good">
       {children}
     </p>
   );
@@ -164,13 +164,13 @@ export function DeleteAccount() {
     <div className="flex flex-col gap-4">
       <p className="text-muted">
         Apaga sua conta e tudo o que é seu: palpites, times, prêmios, amizades e fotos. Você sai dos rankings. As ligas que você criou
-        passam para outro membro, e a liga que ficar sem ninguém é excluída. <strong className="text-chalk">Não dá para desfazer.</strong>
+        passam para outro membro, e a liga que ficar sem ninguém é excluída. <strong className="text-fg">Não dá para desfazer.</strong>
       </p>
       {!open ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={buttonClass("outline", "md", "self-start border-pink! text-pink! hover:bg-pink! hover:text-ink!")}
+          className={buttonClass("outline", "md", "self-start border-danger! text-danger! hover:bg-danger! hover:text-ink!")}
         >
           Quero excluir minha conta
         </button>
@@ -188,7 +188,7 @@ export function DeleteAccount() {
             error={error?.field("password") ?? error?.field("account")}
           />
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" disabled={pending} className={buttonClass("primary", "md", "bg-pink!")}>
+            <button type="submit" disabled={pending} className={buttonClass("primary", "md", "bg-danger!")}>
               {pending ? "Excluindo…" : "Excluir para sempre"}
             </button>
             <button type="button" onClick={() => setOpen(false)} className={buttonClass("ghost")}>

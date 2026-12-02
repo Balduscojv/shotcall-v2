@@ -16,7 +16,7 @@ export function Flame({
     <svg width={size} height={Math.round(size * 1.25)} viewBox="0 0 16 20" aria-hidden="true" className={className} style={style}>
       <path
         d="M8 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"
-        fill={lit ? "var(--color-orange)" : "var(--color-subtle)"}
+        fill={lit ? "var(--color-flame)" : "var(--color-subtle)"}
         stroke="var(--color-ink)"
         strokeWidth="1.4"
         strokeLinejoin="round"

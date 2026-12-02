@@ -9,9 +9,9 @@ export default function TermsPage() {
     <>
       <h1>TERMOS DE USO</h1>
       <p className="text-sm">Atualizados em {LEGAL.updatedAt}.</p>
-      <p>Ao criar uma conta ou usar o ShotCall, você concorda com estes termos. Leia também a nossa <Link href="/privacidade">política de privacidade</Link>.</p>
+      <p>Ao criar uma conta ou usar o ClutchCall, você concorda com estes termos. Leia também a nossa <Link href="/privacidade">política de privacidade</Link>.</p>
 
-      <h2>O que é o ShotCall</h2>
+      <h2>O que é o ClutchCall</h2>
       <p>
         Um jogo de fantasy e palpites sobre a NBA, por diversão. Você faz palpites sobre os jogos, monta um time por rodada e disputa
         rankings e ligas com outros jogadores.
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
       <h2>Não é aposta</h2>
       <ul>
-        <li>O ShotCall é gratuito e não envolve dinheiro real em nenhuma etapa.</li>
+        <li>O ClutchCall é gratuito e não envolve dinheiro real em nenhuma etapa.</li>
         <li>As fichas (F$) e os prêmios e cosméticos não têm valor em dinheiro, não podem ser comprados, vendidos, trocados ou sacados.</li>
         <li>As ligas não podem ser usadas para apostas ou prêmios em dinheiro entre os participantes.</li>
       </ul>
@@ -48,18 +48,18 @@ export default function TermsPage() {
 
       <h2>Marcas</h2>
       <p>
-        O ShotCall não é afiliado, patrocinado nem endossado pela NBA, pelos times ou pelos jogadores. Nomes de times e jogadores são usados
+        O ClutchCall não é afiliado, patrocinado nem endossado pela NBA, pelos times ou pelos jogadores. Nomes de times e jogadores são usados
         apenas para identificar os jogos e as estatísticas.
       </p>
 
       <h2>O serviço</h2>
       <p>
-        Oferecemos o ShotCall como ele está, e podemos mudar regras de pontuação, preços, prêmios e funcionalidades para manter o jogo
+        Oferecemos o ClutchCall como ele está, e podemos mudar regras de pontuação, preços, prêmios e funcionalidades para manter o jogo
         equilibrado. O serviço pode ficar fora do ar para manutenção ou por falhas.
       </p>
 
       <h2>Mudanças nestes termos</h2>
-      <p>Se mudarmos algo importante, avisamos no app antes de a mudança valer. Continuar usando o ShotCall depois disso significa aceitar os novos termos.</p>
+      <p>Se mudarmos algo importante, avisamos no app antes de a mudança valer. Continuar usando o ClutchCall depois disso significa aceitar os novos termos.</p>
 
       <h2>Lei aplicável e contato</h2>
       <p>

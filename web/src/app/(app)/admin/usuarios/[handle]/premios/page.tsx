@@ -16,7 +16,7 @@ export const metadata = { title: "Prêmios do usuário" };
 export default function AdminUserAwardsPage({ params }: PageProps<"/admin/usuarios/[handle]/premios">) {
   return (
     <div className="flex flex-col gap-6 px-4 pt-6 sm:px-0">
-      <Link href="/admin/usuarios" className="self-start text-sm font-bold text-muted no-underline hover:text-chalk">
+      <Link href="/admin/usuarios" className="self-start text-sm font-bold text-muted no-underline hover:text-fg">
         ← Moderação de usuários
       </Link>
       <Suspense fallback={<TabSkeleton />}>
@@ -44,7 +44,7 @@ async function UserAwards({ params }: Pick<PageProps<"/admin/usuarios/[handle]/p
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="font-display text-2xl leading-tight sm:text-3xl">PRÊMIOS DE {user.name.toUpperCase()}</h1>
           <p className="flex flex-wrap items-center gap-2 text-muted">
-            <Link href={`/u/${user.handle}`} className="font-extrabold text-cyan no-underline hover:underline">
+            <Link href={`/u/${user.handle}`} className="font-extrabold text-link no-underline hover:underline">
               @{user.handle}
             </Link>
             {user.equipped?.title && <TitleBadge title={user.equipped.title} />}
@@ -74,7 +74,7 @@ async function UserAwards({ params }: Pick<PageProps<"/admin/usuarios/[handle]/p
                         {sourceLabel[item.source ?? ""] ?? item.source} · Gatilho: {triggerLabel(item.trigger)}
                       </span>
                       {item.owned && item.unlocked_at && (
-                        <span className="block text-lime">
+                        <span className="block text-good">
                           Liberado: {item.reason} · {formatDay(item.unlocked_at)}
                         </span>
                       )}

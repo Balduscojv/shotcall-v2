@@ -6,7 +6,7 @@ import { api, ApiError } from "@/lib/api";
 import { buttonClass } from "@/components/ui/button";
 import { Field, FormAlert } from "@/components/ui/Field";
 
-const linkClass = "font-extrabold text-lime underline-offset-4 hover:underline";
+const linkClass = "font-extrabold text-good underline-offset-4 hover:underline";
 
 function Done({ children }: { children: React.ReactNode }) {
   return (
@@ -123,7 +123,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email: stri
         </FormAlert>
       )}
       <p className="text-sm text-muted">
-        Conta: <strong className="text-chalk">{email}</strong>
+        Conta: <strong className="text-fg">{email}</strong>
       </p>
       <Field
         label="Senha nova"

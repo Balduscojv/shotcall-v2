@@ -7,7 +7,7 @@ import { LeagueCrest } from "./LeagueCrest";
 const SHOWN = 6;
 
 const medal = {
-  1: { label: "Campeão", ring: "#FFC83D", cup: "bg-[linear-gradient(160deg,var(--color-yellow),var(--color-orange))]" },
+  1: { label: "Campeão", ring: "#FFC83D", cup: "bg-[linear-gradient(160deg,var(--color-yellow),var(--color-flame))]" },
   2: { label: "2º lugar", ring: "#C9D1DC", cup: "bg-[#C9D1DC]" },
   3: { label: "3º lugar", ring: "#D9822B", cup: "bg-[#D9822B]" },
 } as const;
@@ -51,7 +51,7 @@ export function TrophyShelf({ trophies }: { trophies: LeagueTrophy[] }) {
               </span>
             </>
           );
-          const box = "flex w-64 items-center gap-3 rounded-2xl border-2 bg-panel p-3 text-chalk";
+          const box = "flex w-64 items-center gap-3 rounded-2xl border-2 bg-panel p-3 text-fg";
           return (
             <li key={`${t.league_name}-${t.competition}-${t.season}-${i}`} className="shrink-0">
               {t.league_slug ? (

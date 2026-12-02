@@ -24,12 +24,12 @@ export async function ProfileHeader({ params }: { params: Promise<{ handle: stri
   return (
     <section aria-label={`Perfil de ${profile.name}`} className="flex flex-col gap-6">
       <div className="relative">
-        <div className="relative aspect-[1200/280] min-h-36 w-full overflow-hidden rounded-b-3xl border-x-[3px] border-b-[3px] border-ink bg-[#1C1730] sm:rounded-3xl sm:border-[3px] sm:shadow-hard-lg">
+        <div className="relative aspect-[1200/280] min-h-36 w-full overflow-hidden rounded-b-3xl border-x-[3px] border-b-[3px] border-ink bg-court sm:rounded-3xl sm:border-[3px] sm:shadow-hard-lg">
           {/* Banner é só o do jogo (prêmio em uso); sem nenhum, a grade padrão. */}
           {banner ? (
             <div className={`size-full ${banner.className}`} style={banner.style} aria-hidden="true" />
           ) : (
-            <div className="fence size-full bg-[#1C1730]" aria-hidden="true" />
+            <div className="fence size-full bg-court" aria-hidden="true" />
           )}
         </div>
         <div className="absolute -bottom-12 left-4 sm:-bottom-[72px] sm:left-10">
@@ -42,7 +42,7 @@ export async function ProfileHeader({ params }: { params: Promise<{ handle: stri
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="font-display text-[clamp(26px,3.5vw,40px)] leading-tight break-words">{profile.name}</h1>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
-            <span className="font-extrabold text-cyan">@{profile.handle}</span>
+            <span className="font-extrabold text-link">@{profile.handle}</span>
             {title && <TitleBadge title={title} />}
             {profile.member_since && <span>Na quadra desde {formatMonthYear(profile.member_since)}</span>}
           </p>
@@ -57,7 +57,7 @@ export async function ProfileHeader({ params }: { params: Promise<{ handle: stri
         {own ? (
           <div className="flex flex-wrap items-center gap-2">
             <ImageControl kind="avatar" hasImage={!!profile.avatar_url} />
-            <Link href="/configuracoes" className="text-sm font-bold text-cyan no-underline hover:text-lime">
+            <Link href="/configuracoes" className="text-sm font-bold text-link no-underline hover:text-brand">
               Configurações
             </Link>
           </div>

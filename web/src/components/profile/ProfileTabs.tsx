@@ -28,12 +28,12 @@ export function ProfileTabs({ handle, counts }: { handle: string; counts: Profil
                 className={`inline-flex h-11 items-center gap-2 rounded-full border-2 px-5 text-[15px] font-extrabold no-underline transition-colors ${
                   active
                     ? "border-ink bg-lime text-ink shadow-hard-sm"
-                    : "border-surface text-muted hover:border-chalk hover:text-chalk"
+                    : "border-surface text-muted hover:border-fg hover:text-fg"
                 }`}
               >
                 {tab.label}
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs ${active ? "bg-ink text-lime" : "bg-surface text-chalk"}`}
+                  className={`rounded-full px-2 py-0.5 text-xs ${active ? "bg-ink text-good" : "bg-surface text-fg"}`}
                 >
                   {tab.count}
                 </span>

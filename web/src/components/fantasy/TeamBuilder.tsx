@@ -124,9 +124,9 @@ export function TeamBuilder({
       <div className="flex min-w-0 flex-col gap-4">
         <section aria-label="Saldo e patrimônio" className="grid grid-cols-3 gap-2.5">
           {[
-            ["SALDO", fmoney(balance), balance < 0 ? "text-danger" : "text-chalk"],
-            ["CUSTO", fmoney(cost), "text-chalk"],
-            ["PATRIMÔNIO", fmoney(patrimony), "text-chalk"],
+            ["SALDO", fmoney(balance), balance < 0 ? "text-danger" : "text-fg"],
+            ["CUSTO", fmoney(cost), "text-fg"],
+            ["PATRIMÔNIO", fmoney(patrimony), "text-fg"],
           ].map(([label, value, color]) => (
             <div key={label} className="flex min-w-0 flex-col rounded-2xl border-2 border-surface bg-panel px-3 py-2">
               <span className="text-[11px] font-extrabold tracking-wider text-subtle">{label}</span>
@@ -143,7 +143,7 @@ export function TeamBuilder({
               <path d="M22 0v40a155 155 0 0 0 310 0V0" />
               <path d="M120 400a57 57 0 0 1 114 0" />
             </g>
-            <circle cx="177" cy="32" r="12" fill="none" stroke="var(--color-orange)" strokeWidth="4" />
+            <circle cx="177" cy="32" r="12" fill="none" stroke="var(--color-flame)" strokeWidth="4" />
             <rect x="152" y="14" width="50" height="4" fill="var(--color-chalk)" />
           </svg>
 
@@ -161,7 +161,7 @@ export function TeamBuilder({
                   aria-label={p ? `${roleLabel[s]}: ${p.name}. Trocar` : `Escalar ${roleLabel[s].toLowerCase()} (${s})`}
                   className={`relative flex size-14 items-center justify-center rounded-full border-[3px] font-display text-xs sm:size-16 ${
                     active ? "outline-[3px] outline-offset-2 outline-lime" : ""
-                  } ${p ? "border-ink text-chalk" : "border-dashed border-chalk/60 bg-ink/40 text-chalk/80"} ${isC ? "animate-on-fire" : ""}`}
+                  } ${p ? "border-ink text-fg" : "border-dashed border-fg/60 bg-ink/40 text-fg/80"} ${isC ? "animate-on-fire" : ""}`}
                   style={p && t ? { background: teamAccent(t), color: onTeamAccent(t) } : undefined}
                 >
                   {p ? <PlayerPhoto id={p.id} name={p.name} team={t} size={64} fill /> : "+"}
@@ -172,7 +172,7 @@ export function TeamBuilder({
                   )}
                   {isC && <OnFire />}
                 </button>
-                <span className={`max-w-full truncate rounded-md px-1.5 py-0.5 text-[11px] font-extrabold sm:text-xs ${isC ? "bg-yellow text-ink" : "bg-ink text-chalk"}`}>
+                <span className={`max-w-full truncate rounded-md px-1.5 py-0.5 text-[11px] font-extrabold sm:text-xs ${isC ? "bg-yellow text-ink" : "bg-ink text-fg"}`}>
                   {p ? `${p.name.split(" ").slice(-1)[0]} · ${s}` : `${roleLabel[s]} · ${s}`}
                 </span>
                 {p && (
@@ -191,7 +191,7 @@ export function TeamBuilder({
                       type="button"
                       onClick={() => remove(s)}
                       aria-label={`Tirar ${p.name} do time`}
-                      className="h-6 w-6 rounded-md bg-ink/70 text-xs font-extrabold text-pink hover:bg-ink"
+                      className="h-6 w-6 rounded-md bg-ink/70 text-xs font-extrabold text-danger hover:bg-ink"
                     >
                       ×
                     </button>
@@ -214,7 +214,7 @@ export function TeamBuilder({
                 </p>
               ))
             ) : saved ? (
-              <p className="font-bold text-lime">Time salvo. Dá para mexer até o mercado fechar.</p>
+              <p className="font-bold text-good">Time salvo. Dá para mexer até o mercado fechar.</p>
             ) : !complete ? (
               <p className="text-subtle">
                 {picked.length < 5 ? `Faltam ${5 - picked.length} jogador(es).` : "Escolha o cestinha: toque no foguinho de um dos jogadores."}
@@ -244,14 +244,14 @@ export function TeamBuilder({
                 aria-label={`${roleLabel[r]} (${r})${filled ? `: ${draft[r]!.name}` : ": vaga vazia"}`}
                 onClick={() => setSlot(r)}
                 className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 px-1 py-2 transition-colors ${
-                  active ? "border-ink bg-chalk text-ink shadow-hard-sm" : "border-surface bg-panel text-chalk hover:border-chalk/60"
+                  active ? "border-ink bg-chalk text-ink shadow-hard-sm" : "border-surface bg-panel text-fg hover:border-fg/60"
                 }`}
               >
                 <span className="font-display text-base leading-none">{r}</span>
                 <span className={`max-w-full text-center text-[9px] leading-tight font-bold break-words sm:text-[11px] ${active ? "text-ink/70" : "text-muted"}`}>{roleLabel[r]}</span>
                 {filled && (
                   <span
-                    className={`absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full border-2 border-ink text-[8px] font-black ${active ? "bg-ink text-chalk" : "bg-lime text-ink"}`}
+                    className={`absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full border-2 border-ink text-[8px] font-black ${active ? "bg-ink text-fg" : "bg-lime text-ink"}`}
                     aria-hidden="true"
                   >
                     ✓
@@ -272,7 +272,7 @@ export function TeamBuilder({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar jogador"
-            className="h-10 min-w-0 flex-1 basis-40 rounded-xl border-2 border-surface bg-ground px-3 text-sm text-chalk placeholder:text-subtle focus:border-cyan focus:outline-none"
+            className="h-10 min-w-0 flex-1 basis-40 rounded-xl border-2 border-surface bg-ground px-3 text-sm text-fg placeholder:text-subtle focus:border-link focus:outline-none"
           />
           <label htmlFor="mercado-time" className="sr-only">
             Time
@@ -281,7 +281,7 @@ export function TeamBuilder({
             id="mercado-time"
             value={String(teamFilter)}
             onChange={(e) => setTeamFilter(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="h-10 rounded-xl border-2 border-surface bg-ground px-2 text-sm text-chalk"
+            className="h-10 rounded-xl border-2 border-surface bg-ground px-2 text-sm text-fg"
           >
             <option value="all">Todos os times</option>
             {teams.map((t) => (
@@ -297,7 +297,7 @@ export function TeamBuilder({
             id="mercado-ordem"
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="h-10 rounded-xl border-2 border-surface bg-ground px-2 text-sm text-chalk"
+            className="h-10 rounded-xl border-2 border-surface bg-ground px-2 text-sm text-fg"
           >
             <option value="price">Mais caros</option>
             <option value="average">Maior média</option>
@@ -306,7 +306,7 @@ export function TeamBuilder({
         </div>
 
         <p className="text-sm text-subtle">
-          Escalando: <strong className="text-chalk">{roleLabel[slot]} ({slot})</strong>
+          Escalando: <strong className="text-fg">{roleLabel[slot]} ({slot})</strong>
           {draft[slot] && ` (no lugar de ${draft[slot]!.name})`}
         </p>
 
@@ -320,7 +320,7 @@ export function TeamBuilder({
               <li key={p.id} className="flex items-center gap-3 border-b-2 border-surface px-3 py-2.5 last:border-0">
                 <PlayerPhoto id={p.id} name={p.name} team={t} size={44} />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <Link href={`/jogadores/${p.id}`} className="truncate font-bold text-chalk no-underline hover:text-cyan">
+                  <Link href={`/jogadores/${p.id}`} className="truncate font-bold text-fg no-underline hover:text-link">
                     {p.name}
                   </Link>
                   <span className="text-xs text-subtle">
@@ -334,7 +334,7 @@ export function TeamBuilder({
                   <span className="flex flex-col items-end">
                     <span className="font-score text-lg leading-none">{fmoney(p.price)}</span>
                     {p.variation !== 0 && (
-                      <span className={`text-[11px] font-extrabold ${p.variation > 0 ? "text-lime" : "text-pink"}`}>{fvariation(p.variation)}</span>
+                      <span className={`text-[11px] font-extrabold ${p.variation > 0 ? "text-good" : "text-danger"}`}>{fvariation(p.variation)}</span>
                     )}
                   </span>
                   <button
@@ -343,7 +343,7 @@ export function TeamBuilder({
                     onClick={() => choose(p)}
                     aria-label={mine ? `${p.name} já está no time` : `Escalar ${p.name} por ${fmoney(p.price)}`}
                     className={`h-9 w-[76px] shrink-0 rounded-xl text-xs font-extrabold sm:h-10 sm:w-[84px] ${
-                      mine ? "bg-surface text-subtle" : afford ? "border-2 border-ink bg-lime text-ink" : "border-2 border-surface text-subtle hover:text-chalk"
+                      mine ? "bg-surface text-subtle" : afford ? "border-2 border-ink bg-lime text-ink" : "border-2 border-surface text-subtle hover:text-fg"
                     }`}
                   >
                     {mine ? "No time" : afford ? "Escalar" : "Sem saldo"}

@@ -8,7 +8,7 @@ const marquee = ["SWISH!", "CLUTCH", "CESTINHA 2X", "SEMANA PERFEITA", "MVP DO J
 const modes = [
   {
     title: "SHOT CALLS",
-    color: "bg-orange",
+    color: "bg-brand",
     tilt: "-rotate-1",
     text: "Vencedor, margem e MVP de cada jogo, a cartela da semana e os palpites da temporada. Acertou 70% ou mais, desbloqueia cosmético.",
     icon: (
@@ -21,7 +21,7 @@ const modes = [
   },
   {
     title: "FANTASY",
-    color: "bg-purple",
+    color: "bg-fantasy",
     tilt: "rotate-1",
     text: "F$ 100 para montar cinco titulares. Escolha seu Cestinha, que pontua em dobro, e veja o mercado valorizar quem joga bem.",
     icon: <path d="M8 3h8l1 3 4 2-2 4-2-1v10H7V11l-2 1-2-4 4-2z" strokeLinejoin="round" />,
@@ -61,13 +61,13 @@ export default function LandingPage() {
       <main>
         <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 px-4 pt-16 pb-14 sm:px-6 lg:pt-20">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-            <span className="inline-flex -rotate-2 items-center gap-2 self-start rounded-lg border-2 border-ink bg-pink px-3 py-1.5 font-display text-[13px] text-ink shadow-hard-sm">
+            <span className="inline-flex -rotate-2 items-center gap-2 self-start rounded-lg border-2 border-ink bg-live px-3 py-1.5 font-display text-[13px] text-on-live shadow-hard-sm">
               <span className="size-2 animate-pulse-dot rounded-full bg-ink" aria-hidden="true" />
               TEMPORADA 2026-27 ROLANDO
             </span>
             <h1 className="font-display text-[clamp(44px,7vw,92px)] leading-[0.95]">
               CRAVA O<br />
-              <span className="text-orange">PALPITE.</span>
+              <span className="text-brand">PALPITE.</span>
             </h1>
             <p className="max-w-[540px] text-xl leading-relaxed text-muted">
               Acompanhe a NBA ao vivo, faça shot calls por jogo, semana e temporada, monte seu time da rodada e
@@ -81,7 +81,7 @@ export default function LandingPage() {
                 Já tenho conta
               </Link>
             </div>
-            <p className="origin-left -rotate-1 font-marker text-xl text-lime">
+            <p className="origin-left -rotate-1 font-marker text-xl text-good">
               Sem dinheiro em jogo. Só moral e cosmético raro.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function LandingPage() {
               <div className="flex flex-col gap-3 px-6 py-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted">Seu shot call</span>
-                  <span className="font-extrabold text-lime">2 de 3 certos até aqui</span>
+                  <span className="font-extrabold text-good">2 de 3 certos até aqui</span>
                 </div>
                 <div className="flex flex-wrap gap-2 text-[13px]">
                   <span className="rounded-full bg-lime px-3 py-1.5 font-extrabold text-ink">NYK vence</span>
@@ -163,7 +163,7 @@ export default function LandingPage() {
             </div>
             <Link
               href="/criar-conta"
-              className="inline-flex h-14 items-center rounded-2xl bg-ink px-6 font-extrabold text-chalk no-underline hover:-translate-y-0.5"
+              className="inline-flex h-14 items-center rounded-2xl bg-ink px-6 font-extrabold text-fg no-underline hover:-translate-y-0.5"
             >
               Criar conta grátis
             </Link>

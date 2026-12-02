@@ -56,7 +56,7 @@ export function ActiveToggle({
         >
           <span className={`absolute size-4 rounded-full border-2 border-ink bg-chalk transition-transform ${on ? "translate-x-5" : "translate-x-0.5"}`} />
         </span>
-        <span className={on ? "text-lime" : "text-subtle"}>{on ? "Ativo" : "Desativado"}</span>
+        <span className={on ? "text-good" : "text-subtle"}>{on ? "Ativo" : "Desativado"}</span>
       </button>
       {error && (
         <p role="alert" className="text-xs font-bold text-danger">

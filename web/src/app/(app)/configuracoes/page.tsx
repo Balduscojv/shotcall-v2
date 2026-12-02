@@ -38,9 +38,9 @@ function Section({ id, title, danger, children }: { id: string; title: string; d
   return (
     <section
       aria-labelledby={id}
-      className={`flex flex-col gap-4 rounded-3xl border-2 bg-panel p-5 sm:p-6 ${danger ? "border-pink/60" : "border-surface"}`}
+      className={`flex flex-col gap-4 rounded-3xl border-2 bg-panel p-5 sm:p-6 ${danger ? "border-danger/60" : "border-surface"}`}
     >
-      <h2 id={id} className={`font-display text-lg ${danger ? "text-pink" : ""}`}>
+      <h2 id={id} className={`font-display text-lg ${danger ? "text-danger" : ""}`}>
         {title}
       </h2>
       {children}

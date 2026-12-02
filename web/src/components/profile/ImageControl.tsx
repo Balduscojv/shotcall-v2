@@ -49,8 +49,8 @@ export function ImageControl({ kind, hasImage, look = "plain" }: Props) {
 
   const button =
     look === "chip"
-      ? "inline-flex h-10 items-center gap-2 rounded-full border-2 border-ink bg-ink/80 px-4 text-sm font-extrabold text-chalk backdrop-blur hover:bg-ink"
-      : "inline-flex h-11 items-center gap-2 rounded-full border-2 border-chalk px-4 text-sm font-extrabold text-chalk hover:bg-chalk hover:text-ink";
+      ? "inline-flex h-10 items-center gap-2 rounded-full border-2 border-ink bg-ink/80 px-4 text-sm font-extrabold text-fg backdrop-blur hover:bg-ink"
+      : "inline-flex h-11 items-center gap-2 rounded-full border-2 border-fg px-4 text-sm font-extrabold text-fg hover:bg-fg hover:text-ground";
 
   return (
     <div className="flex flex-col items-end gap-1.5">
@@ -66,7 +66,7 @@ export function ImageControl({ kind, hasImage, look = "plain" }: Props) {
         {hasImage && (
           <button
             type="button"
-            className={look === "chip" ? button : "h-11 px-2 text-sm font-bold text-muted underline-offset-4 hover:text-chalk hover:underline"}
+            className={look === "chip" ? button : "h-11 px-2 text-sm font-bold text-muted underline-offset-4 hover:text-fg hover:underline"}
             disabled={pending}
             onClick={() => run(() => api(`/me/${kind}`, { method: "DELETE" }))}
           >
@@ -75,7 +75,7 @@ export function ImageControl({ kind, hasImage, look = "plain" }: Props) {
         )}
       </div>
       {error && (
-        <p role="alert" className="rounded-lg border-2 border-ink bg-pink px-3 py-1.5 text-sm font-bold text-ink">
+        <p role="alert" className="rounded-lg border-2 border-ink bg-live px-3 py-1.5 text-sm font-bold text-on-live">
           {error}
         </p>
       )}

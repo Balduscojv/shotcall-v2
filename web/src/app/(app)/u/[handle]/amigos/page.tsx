@@ -66,11 +66,11 @@ async function Friends({ params }: Pick<PageProps<"/u/[handle]/amigos">, "params
                 key={friend.id}
                 className="flex items-center gap-2 rounded-2xl border-[3px] border-ink bg-panel p-3 transition-transform focus-within:shadow-hard hover:-translate-y-0.5 hover:shadow-hard"
               >
-                <Link href={`/u/${friend.handle}`} className="flex min-w-0 flex-1 items-center gap-3 text-chalk no-underline">
+                <Link href={`/u/${friend.handle}`} className="flex min-w-0 flex-1 items-center gap-3 text-fg no-underline">
                   <Avatar user={friend} size="md" />
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate font-extrabold">{friend.name}</span>
-                    <span className="truncate text-sm text-cyan">@{friend.handle}</span>
+                    <span className="truncate text-sm text-link">@{friend.handle}</span>
                   </span>
                 </Link>
                 {own && <RemoveFriendButton handle={friend.handle!} name={friend.name} />}
@@ -86,12 +86,12 @@ async function Friends({ params }: Pick<PageProps<"/u/[handle]/amigos">, "params
 function UserRow({ user, note, children }: { user: User; note: string; children: ReactNode }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3">
-      <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-chalk no-underline">
+      <Link href={`/u/${user.handle}`} className="flex min-w-0 items-center gap-3 text-fg no-underline">
         <Avatar user={user} size="sm" />
         <span className="flex min-w-0 flex-col">
           <span className="truncate font-extrabold">{user.name}</span>
           <span className="truncate text-sm text-muted">
-            <span className="text-cyan">@{user.handle}</span> · {note}
+            <span className="text-link">@{user.handle}</span> · {note}
           </span>
         </span>
       </Link>

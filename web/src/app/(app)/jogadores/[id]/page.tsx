@@ -47,7 +47,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
   const accent = p.team ? teamAccent(p.team) : "var(--color-surface)";
   const maxPrice = Math.max(1, ...p.price_history.map((h) => h.price));
 
-  const stat = (label: string, value: string, tone = "text-chalk") => (
+  const stat = (label: string, value: string, tone = "text-fg") => (
     <div className="flex flex-col gap-1 rounded-2xl border-2 border-surface bg-panel px-4 py-3">
       <span className="text-xs font-bold text-subtle">{label}</span>
       <span className={`font-score text-2xl leading-none tabular-nums ${tone}`}>{value}</span>
@@ -56,7 +56,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
 
   return (
     <>
-      <Link href="/time" className="self-start text-sm font-bold text-cyan no-underline hover:text-lime">
+      <Link href="/time" className="self-start text-sm font-bold text-link no-underline hover:text-brand">
         ← Meu time
       </Link>
 
@@ -84,7 +84,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
             </div>
           </div>
           {!p.active && (
-            <span className="rotate-3 rounded-lg border-2 border-ink bg-pink px-2.5 py-1 text-xs font-extrabold text-ink shadow-hard-sm">INATIVO</span>
+            <span className="rotate-3 rounded-lg border-2 border-ink bg-live px-2.5 py-1 text-xs font-extrabold text-on-live shadow-hard-sm">INATIVO</span>
           )}
         </div>
       </header>
@@ -94,7 +94,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
         {stat(
           "Variação",
           p.variation ? fvariation(p.variation) : "—",
-          p.variation && p.variation > 0 ? "text-lime" : p.variation && p.variation < 0 ? "text-pink" : "text-chalk",
+          p.variation && p.variation > 0 ? "text-good" : p.variation && p.variation < 0 ? "text-danger" : "text-fg",
         )}
         {stat("Mínimo p/ valorizar", p.min_to_gain === null ? "—" : `${fpoints(p.min_to_gain)} / jogo`)}
         {stat("Média na temporada", p.season.average === null ? "—" : fpoints(p.season.average))}
@@ -113,7 +113,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
               <li key={h.round} className="flex min-w-12 flex-col items-center gap-1">
                 <span className="text-[11px] font-bold tabular-nums">{fmoney(h.price).replace("F$ ", "")}</span>
                 <span
-                  className={`w-7 rounded-t-md ${h.variation > 0 ? "bg-lime" : h.variation < 0 ? "bg-pink" : "bg-cyan"}`}
+                  className={`w-7 rounded-t-md ${h.variation > 0 ? "bg-lime" : h.variation < 0 ? "bg-live" : "bg-cyan"}`}
                   style={{ height: `${Math.max(8, (h.price / maxPrice) * 96)}px` }}
                   aria-label={`Rodada ${h.round}: ${fmoney(h.price)}${h.variation ? `, ${fvariation(h.variation)}` : ""}`}
                 />
@@ -134,7 +134,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
                   href={`/jogos/${g.id}`}
                   className="flex flex-col rounded-xl border-2 border-surface bg-panel px-3 py-2 text-sm no-underline hover:border-cyan"
                 >
-                  <span className="font-bold text-chalk">
+                  <span className="font-bold text-fg">
                     {g.home ? "vs" : "@"} {g.opponent.tricode}
                   </span>
                   <span className="text-xs text-subtle">{nextFmt.format(new Date(g.start_time))}</span>
@@ -165,7 +165,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
                         <span className="font-bold">
                           {g.home ? "vs" : "@"} {g.opponent.tricode}{" "}
                           {g.status === "FINAL" && (
-                            <span className={`text-xs font-extrabold ${won ? "text-lime" : "text-pink"}`}>
+                            <span className={`text-xs font-extrabold ${won ? "text-good" : "text-danger"}`}>
                               {won ? "V" : "D"} {g.team_score}–{g.opponent_score}
                             </span>
                           )}
@@ -187,7 +187,7 @@ async function PlayerView({ params }: Pick<PageProps<"/jogadores/[id]">, "params
                       {parts.map(([k, v]) => (
                         <div key={k} className="flex justify-between gap-2">
                           <dt className="text-subtle">{breakdownLabel[k] ?? k}</dt>
-                          <dd className={`font-bold tabular-nums ${v > 0 ? "text-lime" : "text-pink"}`}>
+                          <dd className={`font-bold tabular-nums ${v > 0 ? "text-good" : "text-danger"}`}>
                             {v > 0 ? "+" : ""}
                             {fpoints(v)}
                           </dd>

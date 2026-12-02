@@ -70,11 +70,11 @@ async function ShotCalls({ params, searchParams }: Pick<PageProps<"/u/[handle]">
         {calls.meta.last_page > 1 && (
           <nav aria-label="Páginas do histórico" className="flex items-center justify-between gap-3">
             {page > 1 ? (
-              <Link href={`?pagina=${page - 1}`} className="font-bold text-cyan">← Mais recentes</Link>
+              <Link href={`?pagina=${page - 1}`} className="font-bold text-link">← Mais recentes</Link>
             ) : <span />}
             <span className="text-sm text-subtle">Página {page} de {calls.meta.last_page}</span>
             {page < calls.meta.last_page ? (
-              <Link href={`?pagina=${page + 1}`} className="font-bold text-cyan">Mais antigos →</Link>
+              <Link href={`?pagina=${page + 1}`} className="font-bold text-link">Mais antigos →</Link>
             ) : <span />}
           </nav>
         )}
@@ -95,7 +95,7 @@ function ShotCallRow({ call }: { call: ShotCallHistory }) {
     ) : call.status === "VOID" ? (
       <span className="rounded-full bg-surface px-3 py-1 font-bold text-muted">Anulado</span>
     ) : started ? (
-      <span className="rounded-full bg-pink px-3 py-1 font-extrabold text-ink">Em jogo</span>
+      <span className="rounded-full bg-live px-3 py-1 font-extrabold text-on-live">Em jogo</span>
     ) : (
       <span className="rounded-full border-2 border-surface px-3 py-1 font-bold text-muted">Aberto</span>
     );

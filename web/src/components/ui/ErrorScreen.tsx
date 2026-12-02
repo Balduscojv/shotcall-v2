@@ -110,7 +110,7 @@ export function ErrorScreen({ error, retry }: { error: unknown; retry: () => voi
       <Ball size={56} stroke={4} />
       <h1 className="font-display text-[clamp(32px,6vw,56px)] leading-none">
         {online ? "BOLA NO ARO" : "SEM SINAL"}
-        <span className="text-orange">.</span>
+        <span className="text-brand">.</span>
       </h1>
       <p className="text-lg text-muted">
         {online
