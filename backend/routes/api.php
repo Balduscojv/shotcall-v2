@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\CosmeticCatalogController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\UserCosmeticController;
+use App\Http\Controllers\Admin\UserEmailVerificationController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\EmailVerificationController;
@@ -117,6 +118,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('admin')->middleware('role:admin')->group(function () {
         Route::get('users', [UserRoleController::class, 'index']);
         Route::patch('users/{user:handle}/role', [UserRoleController::class, 'update']);
+        Route::post('users/{user:handle}/verify-email', [UserEmailVerificationController::class, 'store']);
         Route::get('users/{user:handle}/cosmetics', [UserCosmeticController::class, 'index']);
         Route::post('users/{user:handle}/cosmetics', [UserCosmeticController::class, 'store']);
         Route::delete('users/{user:handle}/cosmetics/{cosmetic:key}', [UserCosmeticController::class, 'destroy']);

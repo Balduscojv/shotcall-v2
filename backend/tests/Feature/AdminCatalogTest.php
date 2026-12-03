@@ -212,3 +212,20 @@ it('missão de e-mail confirmado: premia quem já confirmou ao criar e quem conf
     event(new Verified($carla));
     expect($has($carla))->toBeTrue();
 });
+
+it('admin confirma o e-mail de um usuário na mão e a missão de e-mail dispara', function () {
+    $this->ana->forceFill(['email_verified_at' => null])->save();
+
+    $this->actingAs($this->ana)->postJson('/api/admin/users/ana/verify-email')->assertForbidden();
+    expect($this->ana->fresh()->email_verified_at)->toBeNull();
+
+    $this->actingAs($this->admin)->postJson('/api/admin/users/ana/verify-email')
+        ->assertOk()->assertJsonPath('data.email_verified', true);
+    $first = $this->ana->fresh()->email_verified_at;
+    expect($first)->not->toBeNull();
+
+    // Repetir não troca o horário original.
+    $this->travel(1)->hours();
+    $this->actingAs($this->admin)->postJson('/api/admin/users/ana/verify-email')->assertOk();
+    expect($this->ana->fresh()->email_verified_at->equalTo($first))->toBeTrue();
+});

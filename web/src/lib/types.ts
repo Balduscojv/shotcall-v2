@@ -7,8 +7,10 @@ export type User = {
   name: string;
   handle: string | null;
   email?: string;
-  /** Só vem para o próprio usuário. */
+  /** Só vem para o próprio usuário e para admins. */
   email_verified?: boolean;
+  /** Horário da confirmação do e-mail (null = não confirmado). Só vem para admins. */
+  email_verified_at?: string | null;
   avatar_url: string | null;
   banner_url: string | null;
   /** Só vem para o próprio usuário e para admins. */

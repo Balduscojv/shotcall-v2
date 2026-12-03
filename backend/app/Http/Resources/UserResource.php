@@ -17,8 +17,10 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'handle' => $this->handle,
-            'email' => $this->when($request->user()?->is($this->resource), $this->email),
-            'email_verified' => $this->when($request->user()?->is($this->resource), fn () => $this->email_verified_at !== null),
+            'email' => $this->when($this->seesPrivate($request), $this->email),
+            'email_verified' => $this->when($this->seesPrivate($request), fn () => $this->email_verified_at !== null),
+            // Horário da confirmação: só para admin (tela de moderação).
+            'email_verified_at' => $this->when($request->user()?->isAdmin(), fn () => $this->email_verified_at?->toIso8601String()),
             // O papel só aparece para o próprio usuário e para admins.
             'role' => $this->when(
                 $request->user()?->is($this->resource) || $request->user()?->isAdmin(),
@@ -33,6 +35,11 @@ class UserResource extends JsonResource
                 'title' => $this->equippedTitle ? self::cosmetic($this->equippedTitle) : null,
             ]),
         ];
+    }
+
+    private function seesPrivate(Request $request): bool
+    {
+        return (bool) ($request->user()?->is($this->resource) || $request->user()?->isAdmin());
     }
 
     /** @return array{key: string, name: string, asset_key: string|null, rarity: string, color: string|null, image_url: string|null} */
