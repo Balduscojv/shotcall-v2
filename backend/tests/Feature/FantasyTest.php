@@ -374,3 +374,30 @@ it('a página do jogador mostra preço, histórico, jogos e próximos jogos', fu
     $this->getJson('/api/players/3')->assertOk()->assertJsonPath('data.season.average', null)->assertJsonCount(0, 'data.games');
     $this->getJson('/api/players/999')->assertNotFound();
 });
+
+it('admin abre o mercado na mão, vê preços e fecha de volta antes da abertura oficial', function () {
+    $admin = User::factory()->admin()->create();
+    $this->r4->update(['market_status' => Round::UPCOMING]);
+
+    $this->actingAs($this->ana)->getJson('/api/admin/fantasy/rounds')->assertForbidden();
+    $this->actingAs($this->ana)->postJson("/api/admin/fantasy/rounds/{$this->r4->id}/open")->assertForbidden();
+
+    $this->actingAs($admin)->getJson('/api/admin/fantasy/rounds')->assertOk()
+        ->assertJsonFragment(['number' => 4, 'status' => 'UPCOMING', 'can_open' => true]);
+
+    $this->actingAs($admin)->postJson("/api/admin/fantasy/rounds/{$this->r4->id}/open")->assertOk()
+        ->assertJsonPath('data.status', 'OPEN')->assertJsonPath('data.can_close', true);
+    expect(PlayerPrice::where('round_id', $this->r4->id)->count())->toBe(8);
+
+    // Com o mercado aberto, o jogador vê a média de pontos e consegue escalar.
+    $this->actingAs($this->ana)->getJson('/api/fantasy/market')->assertOk()
+        ->assertJsonPath('meta.round.number', 4)->assertJsonPath('data.0.average', 60);
+
+    // Não abre de novo, e a rodada seguinte não abre com a 4 ainda aberta.
+    $this->actingAs($admin)->postJson("/api/admin/fantasy/rounds/{$this->r4->id}/open")->assertStatus(422);
+    $this->actingAs($admin)->postJson("/api/admin/fantasy/rounds/{$this->r5->id}/open")->assertStatus(422);
+
+    $this->actingAs($admin)->postJson("/api/admin/fantasy/rounds/{$this->r4->id}/close")->assertOk()
+        ->assertJsonPath('data.status', 'UPCOMING');
+    $this->actingAs($admin)->postJson("/api/admin/fantasy/rounds/{$this->r4->id}/close")->assertStatus(422);
+});

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\CosmeticCatalogController;
+use App\Http\Controllers\Admin\FantasyRoundController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\UserCosmeticController;
 use App\Http\Controllers\Admin\UserEmailVerificationController;
@@ -128,6 +129,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('cosmetics', [CosmeticCatalogController::class, 'store']);
         Route::post('cosmetics/{cosmetic:key}', [CosmeticCatalogController::class, 'update']);
         Route::delete('cosmetics/{cosmetic:key}', [CosmeticCatalogController::class, 'destroy']);
+
+        // Mercado do fantasy: abertura manual antes da oficial.
+        Route::get('fantasy/rounds', [FantasyRoundController::class, 'index']);
+        Route::post('fantasy/rounds/{round}/open', [FantasyRoundController::class, 'open'])->whereNumber('round');
+        Route::post('fantasy/rounds/{round}/close', [FantasyRoundController::class, 'close'])->whereNumber('round');
 
         // Missões: condição do catálogo + parâmetros + recompensas.
         Route::get('missions/conditions', [MissionController::class, 'conditions']);

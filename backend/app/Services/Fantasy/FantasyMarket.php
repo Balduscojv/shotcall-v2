@@ -70,6 +70,25 @@ class FantasyMarket
         return $priced;
     }
 
+    /**
+     * Abertura manual (moderação ou fantasy:open): trava as rodadas anteriores que ainda estavam
+     * abertas e abre esta, com preço para todo jogador ativo. A apuração da rodada anterior,
+     * quando vier, reprecifica os times salvos aqui.
+     */
+    public function openManually(Round $round): int
+    {
+        Round::where('season_id', $round->season_id)->where('starts_at', '<', $round->starts_at)
+            ->where('market_status', Round::OPEN)->update(['market_status' => Round::LOCKED]);
+
+        return $this->open($round);
+    }
+
+    /** Desfaz uma abertura manual: a rodada volta a ficar fechada para o público. Times e preços ficam. */
+    public function revertToUpcoming(Round $round): void
+    {
+        $round->update(['market_status' => Round::UPCOMING]);
+    }
+
     /** Fecha os mercados que chegaram no horário de fechamento (minutos antes do primeiro jogo). */
     public function lockStarted(): int
     {

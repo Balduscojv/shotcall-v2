@@ -32,9 +32,7 @@ class FantasyOpen extends Command
             return self::FAILURE;
         }
 
-        Round::where('season_id', $round->season_id)->where('starts_at', '<', $round->starts_at)
-            ->where('market_status', Round::OPEN)->update(['market_status' => Round::LOCKED]);
-        $priced = $market->open($round);
+        $priced = $market->openManually($round);
         $this->info("Rodada {$round->number} aberta: {$priced} preço(s) novo(s). Fecha em ".($market->lockAt($round)?->setTimezone('America/Sao_Paulo')->format('d/m H:i') ?? '—').' (Brasília).');
 
         return self::SUCCESS;
