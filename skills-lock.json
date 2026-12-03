@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "expo-web-to-native": {
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "computedHash": "65528c78dbfdd32470b4f7f68960fd3545e6589d381c04fab44876466dd7c9d8",
+      "skillPath": "plugins/expo/skills/expo-web-to-native/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
