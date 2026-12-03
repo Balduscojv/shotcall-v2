@@ -8,10 +8,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\PersonalAccessToken;
 
 /** Configurações da conta: dados, senha e exclusão. */
 class AccountController extends Controller
@@ -57,8 +56,12 @@ class AccountController extends Controller
         $user = $request->user();
         $user->forceFill(['password' => $request->input('password')])->save();
 
-        // Derruba as outras sessões abertas; esta continua.
-        Auth::guard('web')->logoutOtherDevices($request->input('password'));
+        // Derruba as outras sessões abertas e os tokens dos aparelhos; esta continua.
+        if ($request->hasSession()) {
+            Auth::guard('web')->logoutOtherDevices($request->input('password'));
+        }
+        $current = $user->currentAccessToken();
+        $user->tokens()->when($current instanceof PersonalAccessToken, fn ($q) => $q->whereKeyNot($current->getKey()))->delete();
 
         return response()->noContent();
     }

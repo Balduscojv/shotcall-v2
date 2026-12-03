@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\SocialLoginController;
+use App\Http\Controllers\Auth\TokenAuthController;
 use App\Http\Controllers\CosmeticController;
 use App\Http\Controllers\FantasyController;
 use App\Http\Controllers\FriendshipController;
@@ -36,6 +37,10 @@ Route::prefix('auth')->group(function () {
         Route::get('verify-email/{id}/{hash}', [EmailVerificationController::class, 'verify'])->whereNumber('id')->name('verification.verify');
     });
     Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+
+    // App mobile: login por token Bearer em vez da sessão por cookie.
+    Route::post('token', [TokenAuthController::class, 'store'])->middleware('throttle:10,1');
+    Route::delete('token', [TokenAuthController::class, 'destroy'])->middleware('auth:sanctum');
 
     // Entrar com Google: navegação do navegador, com sessão (grupo 'web').
     Route::get('providers', [SocialLoginController::class, 'providers']);

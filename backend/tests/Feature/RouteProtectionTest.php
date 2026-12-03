@@ -19,6 +19,7 @@ use Illuminate\Support\Str;
 const PUBLIC_API_ROUTES = [
     'POST api/auth/register',
     'POST api/auth/login',
+    'POST api/auth/token',
     'POST api/auth/forgot-password',
     'POST api/auth/reset-password',
     'GET api/auth/providers',

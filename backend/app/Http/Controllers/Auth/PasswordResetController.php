@@ -39,6 +39,8 @@ class PasswordResetController extends Controller
 
         $status = Password::reset($request->only('email', 'password', 'password_confirmation', 'token'), function (User $user, string $password) {
             $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
+            // Senha redefinida: nenhum aparelho continua logado com a antiga.
+            $user->tokens()->delete();
             event(new PasswordReset($user));
         });
 
