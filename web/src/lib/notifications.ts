@@ -1,7 +1,7 @@
 // Notificações: evento para o sininho recontar e o "há quanto tempo" da lista.
 
 /** Disparado no navegador quando as notificações mudam de lidas/não lidas. */
-export const NOTIFICATIONS_CHANGED = "shotcall:notifications-changed";
+export const NOTIFICATIONS_CHANGED = "clutchcall:notifications-changed";
 
 const relative = new Intl.RelativeTimeFormat("pt-BR", { numeric: "auto" });
 const steps: [Intl.RelativeTimeFormatUnit, number][] = [

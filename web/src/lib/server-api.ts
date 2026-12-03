@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
-export const SESSION_COOKIE = "shotcall_session";
+export const SESSION_COOKIE = "clutchcall_session";
 
 // No Render Free a API dorme e, enquanto acorda (1–3 min), responde 502/503/504 ou derruba a
 // conexão sem a requisição chegar ao Laravel. Nos dois casos repetir é seguro (só GET passa aqui).
