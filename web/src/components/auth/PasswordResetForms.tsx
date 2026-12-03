@@ -50,7 +50,7 @@ export function ForgotPasswordForm() {
 
   const fieldErrors = error && Object.keys(error.errors).length > 0;
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {error && !fieldErrors && <FormAlert>{error.message}</FormAlert>}
       <Field label="E-mail da conta" name="email" type="email" autoComplete="email" required error={error?.field("email")} />
       <button type="submit" disabled={pending} className={buttonClass("hype", "lg", "w-full text-lg")}>
@@ -111,7 +111,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email: stri
   const tokenError = error?.field("token") ?? error?.field("email");
   const generic = error && Object.keys(error.errors).length === 0 ? error.message : null;
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {(generic || tokenError) && (
         <FormAlert>
           {generic ?? tokenError}{" "}

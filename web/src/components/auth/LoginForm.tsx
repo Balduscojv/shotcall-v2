@@ -40,7 +40,7 @@ export function LoginForm() {
   const fieldErrors = error && Object.keys(error.errors).length > 0;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {error && !fieldErrors && <FormAlert>{error.message}</FormAlert>}
       <Field
         label="E-mail"
