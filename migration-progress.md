@@ -41,11 +41,11 @@ shotcall-v2/
 ## Pré-requisitos (antes da primeira tela)
 
 - [x] Backend: `POST /api/auth/token` (e-mail + senha → token Sanctum com nome do aparelho), `DELETE /api/auth/token` (revoga), com testes. O login do web não muda.
-- [ ] Backend: cadastro devolvendo token (hoje `POST /api/auth/register` só abre sessão por cookie). Necessário para "Criar conta".
-- [ ] Backend: `POST /api/auth/logout` e `DELETE /api/me` ainda mexem na sessão e quebram se chamados só com token. O app sai por `DELETE /api/auth/token`; excluir conta pelo app precisa de ajuste (a App Store exige exclusão de conta dentro do app).
-- [ ] Scaffold `mobile/` com `create-expo-app` (SDK 56+, Expo Router), rotas espelhando o web, cliente `api()` com Bearer + `EXPO_PUBLIC_API_URL`.
-- [ ] Shell DOM (dia um): telas abaixo rodando como componentes DOM dentro das abas nativas, testadas no iPhone pelo Expo Go.
-- [ ] Tokens de tema e fontes compartilhados entre web e mobile.
+- [x] Backend: cadastro devolvendo token: `POST /api/auth/token/register` (a criação da conta fica em `AccountRegistration`, igual para web e app).
+- [x] Backend: `DELETE /api/me` funciona só com token (exclusão de conta dentro do app, exigida pela App Store). O app sai por `DELETE /api/auth/token`.
+- [x] Scaffold `mobile/` com `create-expo-app` (SDK 56+, Expo Router), rotas espelhando o web, cliente `api()` com Bearer + `EXPO_PUBLIC_API_URL`.
+- [x] ~~Shell DOM~~: pulado. Todas as telas foram direto para nativo.
+- [x] Tokens de tema e fontes compartilhados entre web e mobile.
 
 ## Abas do app
 
@@ -54,34 +54,34 @@ O sino de notificações e as configurações ficam no cabeçalho do Perfil. Sai
 
 ## nativize-now (por valor, de cima para baixo)
 
-- [ ] Entrar — `/entrar` (`LoginForm`, `GoogleButton`). Formulário nativo; login por token. Google entra só depois da decisão sobre Apple.
-- [ ] Criar conta — `/criar-conta` (`RegisterForm`).
-- [ ] Time — `/time` (`TeamBuilder` 360 linhas, `TeamLive`, `LockCountdown`, `AutoRefresh`). Tela principal do fantasy: lista de mercado com filtros, escalação 2 armadores / 2 alas / 1 pivô + cestinha, orçamento. Lista nativa + sheet de jogador.
-- [ ] Jogos — `/jogos` (`WeekStrip`, `GameCard`, `AutoRefresh`). Carrossel de dias + lista de jogos.
-- [ ] Jogo — `/jogos/[id]` (`TeamDuel`, `LeadersPanel`, `ShotCallPanel`/`ShotCallForm`, `ShotChart`, `LiveBadge`). **Híbrido**: tela nativa, `ShotChart` pode ficar em DOM.
-- [ ] Ligas — `/ligas` (`LeagueCard`, `LeagueForms` → entrar por código).
-- [ ] Liga — `/ligas/[slug]` (`Standings` 232 linhas, `LeagueCrest`, `Avatar`).
-- [ ] Perfil — `/perfil` e `/u/[handle]` (`ProfileHeader`, `TabStates`, molduras/banners de `cosmetics`).
-- [ ] Notificações — `/notificacoes` (`MarkAllRead`, `Avatar`).
+- [x] Entrar — `/entrar` (`LoginForm`, `GoogleButton`). Formulário nativo; login por token. Google entra só depois da decisão sobre Apple.
+- [x] Criar conta — `/criar-conta` (`RegisterForm`).
+- [x] Time — `/time` (`TeamBuilder` 360 linhas, `TeamLive`, `LockCountdown`, `AutoRefresh`). Tela principal do fantasy: lista de mercado com filtros, escalação 2 armadores / 2 alas / 1 pivô + cestinha, orçamento. Lista nativa + sheet de jogador.
+- [x] Jogos — `/jogos` (`WeekStrip`, `GameCard`, `AutoRefresh`). Carrossel de dias + lista de jogos.
+- [x] Jogo — `/jogos/[id]` (`TeamDuel`, `LeadersPanel`, `ShotCallPanel`/`ShotCallForm`, `ShotChart`, `LiveBadge`). **Híbrido**: tela nativa, `ShotChart` pode ficar em DOM.
+- [x] Ligas — `/ligas` (`LeagueCard`, `LeagueForms` → entrar por código).
+- [x] Liga — `/ligas/[slug]` (`Standings` 232 linhas, `LeagueCrest`, `Avatar`).
+- [x] Perfil — `/perfil` e `/u/[handle]` (`ProfileHeader`, `TabStates`, molduras/banners de `cosmetics`).
+- [x] Notificações — `/notificacoes` (`MarkAllRead`, `Avatar`).
 
 ## nativize-later (ficam em DOM até lá)
 
-- [ ] Jogador — `/jogadores/[id]` (`PlayerPhoto`, `TeamLogo`)
-- [ ] Amigos — `/u/[handle]/amigos` (`FriendForms` 266 linhas)
-- [ ] Ligas do usuário — `/u/[handle]/ligas`
-- [ ] Prêmios — `/u/[handle]/premios` (`CosmeticCard`, `LockedMissionCard`, `EquipButton`)
-- [ ] Nova liga — `/ligas/nova` (`LeagueForms`)
-- [ ] Editar liga — `/ligas/[slug]/editar` (`LeagueForms`)
-- [ ] Convite de liga — `/ligas/convite/[code]` (`JoinInviteButton`). Ganha valor quando houver deep link.
-- [ ] Configurações — `/configuracoes` (`AccountForms` 203 linhas; upload de foto → `expo-image-picker`)
-- [ ] Esqueci a senha — `/esqueci-senha` (`PasswordResetForms`)
+- [x] Jogador — `/jogadores/[id]` (`PlayerPhoto`, `TeamLogo`)
+- [x] Amigos — `/u/[handle]/amigos` (`FriendForms` 266 linhas)
+- [x] Ligas do usuário — `/u/[handle]/ligas`
+- [x] Prêmios — `/u/[handle]/premios` (`CosmeticCard`, `LockedMissionCard`, `EquipButton`)
+- [x] Nova liga — `/ligas/nova` (`LeagueForms`)
+- [x] Editar liga — `/ligas/[slug]/editar` (`LeagueForms`)
+- [x] Convite de liga — `/ligas/convite/[code]` (`JoinInviteButton`). Ganha valor quando houver deep link.
+- [x] Configurações — `/configuracoes` (`AccountForms` 203 linhas; upload de foto → `expo-image-picker`)
+- [x] Esqueci a senha — `/esqueci-senha` (`PasswordResetForms`)
 - [ ] Redefinir senha — `/redefinir-senha` (depende de deep link; até lá abre no site)
-- [ ] Verificar e-mail — `/verificar-email` (`ResendVerification`)
+- [x] Verificar e-mail — `/verificar-email` (`ResendVerification`)
 
 ## port-as-is (DOM ou navegador)
 
-- [ ] Termos — `/termos`: abrir no navegador do app (`expo-web-browser`)
-- [ ] Privacidade — `/privacidade`: idem
+- [x] Termos — `/termos`: abrir no navegador do app (`expo-web-browser`)
+- [x] Privacidade — `/privacidade`: idem
 
 ## Só no web (não entram no app)
 
@@ -100,3 +100,5 @@ O sino de notificações e as configurações ficam no cabeçalho do Perfil. Sai
 
 <!-- Uma linha por item resolvido: "<tela> — done" ou "<tela> — blocked: <motivo> — needs <o que destrava>" -->
 - Login por token no backend — done (2026-12-03). Trocar a senha revoga os tokens dos outros aparelhos; redefinir pelo e-mail revoga todos.
+- Todas as telas do web (fora admin e landing) em nativo — done (2026-12-03). Jogos, Jogo, Time, Ligas, Liga (ranking, convite, membros), nova/editar/convite de liga, perfil próprio e de outros com abas Palpites/Prêmios/Ligas/Amigos, Notificações, Configurações (tema, conta, senha, excluir, reenviar confirmação), Jogador, Entrar, Criar conta, Esqueci a senha. Termos e Privacidade abrem no navegador do app. Verificar e-mail: aviso + reenvio em Configurações; o link do e-mail abre no site.
+- Redefinir senha — blocked: o link do e-mail abre no site — needs universal links / esquema clutchcall://.

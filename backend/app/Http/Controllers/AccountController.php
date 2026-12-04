@@ -74,10 +74,17 @@ class AccountController extends Controller
         ]);
 
         $user = $request->user();
-        Auth::guard('web')->logout();
+        // Pelo site, sai antes de apagar: o logout regrava o remember_token e salvaria o usuário de volta.
+        // Pelo app (token Bearer) não há sessão; os tokens somem com a conta.
+        $web = $request->hasSession();
+        if ($web) {
+            Auth::guard('web')->logout();
+        }
         $deletion->delete($user);
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        if ($web) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return response()->noContent();
     }

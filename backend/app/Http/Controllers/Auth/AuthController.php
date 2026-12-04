@@ -6,32 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
-use App\Models\Cosmetic;
-use App\Models\User;
-use App\Services\Cosmetics\AwardService;
+use App\Services\Account\AccountRegistration;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /** Login por sessão (Sanctum SPA): o Next fala com a API pelo mesmo domínio e o cookie é httpOnly. */
 class AuthController extends Controller
 {
-    public function register(RegisterRequest $request, AwardService $awards): UserResource
+    public function register(RegisterRequest $request, AccountRegistration $accounts): UserResource
     {
-        // A entrada na Liga Global acontece na criação do usuário (User::booted).
-        $user = DB::transaction(function () use ($request, $awards) {
-            $user = User::create($request->validated());
-            // Gatilho de cadastro: libera os prêmios de boas-vindas e já deixa equipados.
-            $awards->fire($user, Cosmetic::TRIGGER_SIGNUP, equipIfEmpty: true);
-
-            return $user->load(['equippedBanner', 'equippedFrame', 'equippedTitle']);
-        });
-
-        // Confirmação de e-mail. Se o envio falhar, a conta fica criada e o link pode ser pedido de novo.
-        rescue(fn () => $user->sendEmailVerificationNotification());
+        $user = $accounts->register($request->validated());
 
         $this->endCurrentSession($request);
         Auth::guard('web')->login($user);

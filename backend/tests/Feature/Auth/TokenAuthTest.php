@@ -45,6 +45,42 @@ it('recusa senha errada e e-mail desconhecido sem criar token', function () {
     expect($this->bia->tokens()->count())->toBe(0);
 });
 
+it('cria a conta pelo app e já devolve o token, sem sessão', function () {
+    $res = $this->postJson('/api/auth/token/register', [
+        'name' => 'Caio Lima',
+        'handle' => '@Caio_L',
+        'email' => 'Caio@Exemplo.com',
+        'password' => 'segredo123',
+        'device_name' => 'Pixel do Caio',
+    ])->assertCreated()->assertJsonPath('data.handle', 'caio_l');
+
+    $caio = User::where('email', 'caio@exemplo.com')->firstOrFail();
+    expect($res->json('token'))->toBeString()->not->toBeEmpty()
+        ->and($res->getCookie(config('session.cookie'), false))->toBeNull()
+        ->and($caio->tokens()->pluck('name')->all())->toBe(['Pixel do Caio']);
+
+    asDevice($res->json('token'))->getJson('/api/me')->assertOk()->assertJsonPath('data.id', $caio->id);
+});
+
+it('recusa cadastro pelo app com @ ou e-mail que já existem', function () {
+    $this->postJson('/api/auth/token/register', [
+        'name' => 'Outra Bia',
+        'handle' => $this->bia->handle,
+        'email' => 'bia@exemplo.com',
+        'password' => 'segredo123',
+        'device_name' => 'x',
+    ])->assertUnprocessable()->assertJsonValidationErrors(['handle', 'email']);
+});
+
+it('exclui a conta pelo app só com o token', function () {
+    $phone = tokenLogin('iPhone');
+
+    asDevice($phone)->deleteJson('/api/me', ['password' => 'segredo123'])->assertNoContent();
+
+    expect(User::find($this->bia->id))->toBeNull();
+    asDevice($phone)->getJson('/api/me')->assertUnauthorized();
+});
+
 it('exige o nome do aparelho', function () {
     $this->postJson('/api/auth/token', ['email' => 'bia@exemplo.com', 'password' => 'segredo123'])
         ->assertUnprocessable()->assertJsonValidationErrors('device_name');

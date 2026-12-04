@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\Account\AccountRegistration;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -34,6 +36,17 @@ class TokenAuthController extends Controller
         $user->load(['equippedBanner', 'equippedFrame', 'equippedTitle']);
 
         return (new UserResource($user))->additional(['token' => $token])->response()->setStatusCode(200);
+    }
+
+    /** POST /auth/token/register { name, handle, email, password, device_name } → 201 { token, data: usuário } */
+    public function register(RegisterRequest $request, AccountRegistration $accounts): JsonResponse
+    {
+        $request->validate(['device_name' => ['required', 'string', 'max:255']]);
+
+        $user = $accounts->register($request->validated());
+        $token = $user->createToken($request->input('device_name'))->plainTextToken;
+
+        return (new UserResource($user))->additional(['token' => $token])->response()->setStatusCode(201);
     }
 
     /** DELETE /auth/token: sai deste aparelho (revoga só o token usado na requisição). */

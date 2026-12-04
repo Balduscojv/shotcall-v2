@@ -40,6 +40,7 @@ Route::prefix('auth')->group(function () {
 
     // App mobile: login por token Bearer em vez da sessão por cookie.
     Route::post('token', [TokenAuthController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('token/register', [TokenAuthController::class, 'register'])->middleware('throttle:10,1');
     Route::delete('token', [TokenAuthController::class, 'destroy'])->middleware('auth:sanctum');
 
     // Entrar com Google: navegação do navegador, com sessão (grupo 'web').
