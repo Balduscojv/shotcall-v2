@@ -58,21 +58,25 @@ export const formatAverage = (avg: number | null) => (avg === null ? 'sem jogos 
 
 // ---------- Notificações ----------
 
-const relative = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
-const steps: [Intl.RelativeTimeFormatUnit, number][] = [
-  ['year', 365 * 24 * 3600],
-  ['month', 30 * 24 * 3600],
-  ['week', 7 * 24 * 3600],
-  ['day', 24 * 3600],
-  ['hour', 3600],
-  ['minute', 60],
+// O Hermes (motor JS do app) não tem Intl.RelativeTimeFormat, então o texto é montado aqui,
+// com o mesmo resultado do web ("há 5 minutos", "ontem", "semana passada").
+const steps: [plural: string, seconds: number, last: string][] = [
+  ['anos', 365 * 24 * 3600, 'ano passado'],
+  ['meses', 30 * 24 * 3600, 'mês passado'],
+  ['semanas', 7 * 24 * 3600, 'semana passada'],
+  ['dias', 24 * 3600, 'ontem'],
+  ['horas', 3600, 'há 1 hora'],
+  ['minutos', 60, 'há 1 minuto'],
 ];
 
 /** "há 5 minutos", "ontem", "agora". */
 export function timeAgo(iso: string, now = Date.now()): string {
-  const seconds = Math.round((new Date(iso).getTime() - now) / 1000);
-  for (const [unit, size] of steps) {
-    if (Math.abs(seconds) >= size) return relative.format(Math.round(seconds / size), unit);
+  const seconds = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  for (const [many, size, last] of steps) {
+    if (seconds >= size) {
+      const n = Math.round(seconds / size);
+      return n === 1 ? last : `há ${n} ${many}`;
+    }
   }
   return 'agora';
 }
