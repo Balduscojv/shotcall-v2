@@ -4,7 +4,7 @@ import type { Href } from 'expo-router';
 export const to = {
   game: (id: string | number) => ({ pathname: '/jogo/[id]', params: { id: String(id) } }) as const,
   player: (id: string | number) => ({ pathname: '/jogador/[id]', params: { id: String(id) } }) as const,
-  league: (slug: string) => ({ pathname: '/liga/[slug]/index', params: { slug } }) as const,
+  league: (slug: string) => ({ pathname: '/liga/[slug]', params: { slug } }) as const,
   leagueEdit: (slug: string) => ({ pathname: '/liga/[slug]/editar', params: { slug } }) as const,
   invite: (code: string) => ({ pathname: '/liga/convite/[code]', params: { code } }) as const,
   user: (handle: string) => ({ pathname: '/u/[handle]', params: { handle } }) as const,
