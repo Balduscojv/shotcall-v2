@@ -1,29 +1,24 @@
 import { Stack } from 'expo-router';
 
-import { fonts, usePalette } from '@/theme';
+import { AppHeader } from '@/components/app-header';
+import { ScreenBackdrop } from '@/components/backdrop';
+import { usePalette } from '@/theme';
 
 /**
- * Pilha de navegação de uma aba: título grande nativo no topo (as abas nativas não têm cabeçalho).
- * Cada aba tem a sua pilha, para as telas que ela abrir (jogo, liga, perfil de alguém) terem voltar.
+ * Pilha de navegação de uma aba. O topo é o cabeçalho de alambrado com a marca e o sino (o mesmo
+ * do web), e toda tela fica sobre o concreto. Cada aba tem a sua pilha para as telas que ela abrir.
  */
-export function TabStack({ title, bare = true }: { title: string; /** Sem cabeçalho nativo: a tela desenha o próprio título em Bungee, como no web. */ bare?: boolean }) {
+export function TabStack({ settings = false }: { /** Engrenagem de Configurações no cabeçalho (aba Perfil). */ settings?: boolean }) {
   const c = usePalette();
 
   return (
     <Stack
+      screenLayout={({ children }) => <ScreenBackdrop>{children}</ScreenBackdrop>}
       screenOptions={{
-        headerLargeTitleEnabled: true,
-        headerShadowVisible: false,
-        headerLargeTitleShadowVisible: false,
-        headerStyle: { backgroundColor: c.ground },
-        headerLargeStyle: { backgroundColor: c.ground },
-        headerTitleStyle: { fontFamily: fonts.display, color: c.fg },
-        headerLargeTitleStyle: { fontFamily: fonts.display, color: c.fg },
-        headerTintColor: c.brand,
-        headerBackButtonDisplayMode: 'minimal',
+        header: () => <AppHeader settings={settings} />,
         contentStyle: { backgroundColor: c.ground },
       }}>
-      <Stack.Screen name="index" options={{ title, headerShown: !bare }} />
+      <Stack.Screen name="index" />
     </Stack>
   );
 }
