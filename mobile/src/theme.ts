@@ -29,6 +29,9 @@ const dark = {
   /** Fundo do banner sem prêmio, com a grade (fence) por cima. */
   court: '#231c3d',
   fenceLine: 'rgba(246, 244, 238, 0.06)',
+  /** Pontilhado do concreto (utilitário concrete do web): duas grades de pontos desencontradas. */
+  dotA: 'rgba(255, 255, 255, 0.035)',
+  dotB: 'rgba(255, 255, 255, 0.025)',
   /** Texto claro que não troca com o tema (sobre cores de time, molduras). */
   paper: '#f6f4ee',
   onFantasy: '#0a0a0a',
@@ -76,6 +79,8 @@ const light: typeof dark = {
   toggleFrame: '#4c1d95',
   court: '#ffe3c8',
   fenceLine: 'rgba(27, 21, 48, 0.07)',
+  dotA: 'rgba(27, 21, 48, 0.05)',
+  dotB: 'rgba(27, 21, 48, 0.035)',
   paper: '#f6f4ee',
   onFantasy: '#1b1530',
   onLive: '#ffffff',

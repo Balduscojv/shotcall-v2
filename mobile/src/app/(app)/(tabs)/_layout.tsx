@@ -1,29 +1,27 @@
-import { NativeTabs } from 'expo-router/native-tabs';
+import { Tabs } from 'expo-router';
 
+import { TabBar } from '@/components/tab-bar';
+import { useSession } from '@/lib/session';
 import { usePalette } from '@/theme';
 
-/** Abas do app: o mesmo menu principal do web (Jogos, Time, Ligas, Perfil). */
+/**
+ * Abas do app: o mesmo menu principal do web (Jogos, Time, Ligas, Perfil), com a barra própria do
+ * ClutchCall no lugar da nativa. Quem é admin ganha a aba Adm (o link "Admin" do menu do web).
+ */
 export default function TabsLayout() {
   const c = usePalette();
+  const { user } = useSession();
+  const isAdmin = user?.role === 'admin';
 
   return (
-    <NativeTabs tintColor={c.brand}>
-      <NativeTabs.Trigger name="jogos">
-        <NativeTabs.Trigger.Icon sf={{ default: 'calendar', selected: 'calendar' }} md="calendar_month" />
-        <NativeTabs.Trigger.Label>Jogos</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="time">
-        <NativeTabs.Trigger.Icon sf={{ default: 'basketball', selected: 'basketball.fill' }} md="sports_basketball" />
-        <NativeTabs.Trigger.Label>Time</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="ligas">
-        <NativeTabs.Trigger.Icon sf={{ default: 'trophy', selected: 'trophy.fill' }} md="emoji_events" />
-        <NativeTabs.Trigger.Label>Ligas</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="perfil">
-        <NativeTabs.Trigger.Icon sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }} md="account_circle" />
-        <NativeTabs.Trigger.Label>Perfil</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: c.ground } }}>
+      <Tabs.Screen name="jogos" />
+      <Tabs.Screen name="time" />
+      <Tabs.Screen name="ligas" />
+      <Tabs.Screen name="perfil" />
+      <Tabs.Protected guard={isAdmin}>
+        <Tabs.Screen name="adm" />
+      </Tabs.Protected>
+    </Tabs>
   );
 }

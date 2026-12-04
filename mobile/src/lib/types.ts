@@ -501,3 +501,36 @@ export type PlayerDetail = {
 
 /** Resposta de POST /api/auth/token. */
 export type TokenResponse = { data: User; token: string };
+
+/** Missão na moderação (MissionResource). Criar e editar continua no site. */
+export type AdminMission = {
+  id: number;
+  key: string;
+  name: string;
+  description: string | null;
+  condition: string;
+  condition_label: string;
+  /** Parâmetros legíveis: rótulo => valor (nome da liga, da opção). */
+  params_display: Record<string, string>;
+  secret: boolean;
+  hint: string | null;
+  active: boolean;
+  starts_at: string | null;
+  ends_at: string | null;
+  rewards: (CosmeticLook & { key: string; name: string; slot: CosmeticSlot; active: boolean })[];
+};
+
+/** Rodada na moderação do mercado (GET /admin/fantasy/rounds). */
+export type AdminRound = {
+  id: number;
+  number: number;
+  status: 'UPCOMING' | 'OPEN' | 'LOCKED' | 'SETTLING' | 'SETTLED';
+  starts_at: string;
+  ends_at: string;
+  lock_at: string | null;
+  prices: number;
+  teams: number;
+  previous_status: string | null;
+  can_open: boolean;
+  can_close: boolean;
+};

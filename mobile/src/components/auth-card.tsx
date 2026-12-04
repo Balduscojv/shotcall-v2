@@ -1,17 +1,29 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Concrete, Fence } from '@/components/backdrop';
 import { Logo } from '@/components/logo';
 import { fonts, hardShadow, usePalette } from '@/theme';
 
-/** Moldura das telas sem login (entrar, criar conta, esqueci a senha): logo e cartão com sombra chapada. */
+/**
+ * Moldura das telas sem login (entrar, criar conta, esqueci a senha): a faixa de alambrado com a marca
+ * no topo, o concreto atrás e o cartão com sombra chapada.
+ */
 export function AuthCard({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
   const c = usePalette();
+  const insets = useSafeAreaInsets();
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: c.ground }]}>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-        <Logo height={44} />
+    <View style={styles.safe}>
+      <Concrete />
+      <View style={[styles.top, { paddingTop: insets.top + 12, borderBottomColor: c.ink }]}>
+        <Fence />
+        <Logo height={38} />
+      </View>
+      <ScrollView
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 24 }]}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets>
         <View style={styles.card}>
           <View style={[styles.cardShadow, { backgroundColor: c.ink }]} />
           <View style={[styles.cardFace, { backgroundColor: c.panel, borderColor: c.ink }]}>
@@ -25,7 +37,7 @@ export function AuthCard({ title, lead, children }: { title: string; lead: strin
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -43,6 +55,7 @@ export function AuthAlert({ children, ok }: { children: ReactNode; ok?: boolean 
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
+  top: { paddingHorizontal: 20, paddingBottom: 14, borderBottomWidth: 3, overflow: 'hidden' },
   scroll: { flexGrow: 1, justifyContent: 'center', padding: 20, gap: 28 },
   card: { marginRight: hardShadow.lg, marginBottom: hardShadow.lg },
   cardShadow: { position: 'absolute', top: hardShadow.lg, left: hardShadow.lg, right: -hardShadow.lg, bottom: -hardShadow.lg, borderRadius: 28 },

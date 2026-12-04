@@ -50,10 +50,20 @@ const modeAccent = (c: Palette): Record<AccuracyMode, string> => ({ GAME: c.bran
  * Perfil (web: /u/[handle] e abas): banner, moldura, título, nível, troféus e as abas Palpites,
  * Prêmios, Ligas e Amigos. No próprio, troca de foto, sininho, configurações e a coleção para usar.
  */
-export function ProfileView({ handle, initial }: { handle: string; initial?: User }) {
+export function ProfileView({
+  handle,
+  initial,
+  underHeader = false,
+}: {
+  handle: string;
+  initial?: User;
+  /** Na aba Perfil o cabeçalho do app (com sino e engrenagem) fica por cima: o banner começa embaixo dele. */
+  underHeader?: boolean;
+}) {
   const c = usePalette();
   const qc = useQueryClient();
   const insets = useSafeAreaInsets();
+  const top = underHeader ? 0 : insets.top;
   const { user: me } = useSession();
   const [tab, setTab] = useState<Tab>('palpites');
   const enc = encodeURIComponent(handle);
@@ -68,8 +78,7 @@ export function ProfileView({ handle, initial }: { handle: string; initial?: Use
 
   return (
     <ScrollView
-      style={{ backgroundColor: c.ground }}
-      contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
+      contentContainerStyle={{ paddingBottom: underHeader ? 32 : insets.bottom + 40 }}
       contentInsetAdjustmentBehavior="never"
       keyboardShouldPersistTaps="handled"
       refreshControl={
@@ -77,12 +86,12 @@ export function ProfileView({ handle, initial }: { handle: string; initial?: Use
           refreshing={profile.isRefetching}
           onRefresh={() => void qc.invalidateQueries({ queryKey: ['profile', handle] })}
           tintColor={c.brand}
-          progressViewOffset={insets.top}
+          progressViewOffset={top}
         />
       }>
       <View style={{ borderBottomWidth: 3, borderColor: c.ink }}>
-        <ProfileBanner item={p.equipped?.banner} height={BANNER + insets.top} />
-        {own ? <OwnActions top={insets.top + 8} /> : null}
+        <ProfileBanner item={p.equipped?.banner} height={BANNER + top} />
+        {own && !underHeader ? <OwnActions top={top + 8} /> : null}
       </View>
 
       <View style={styles.header}>

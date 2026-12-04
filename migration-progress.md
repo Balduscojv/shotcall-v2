@@ -49,8 +49,12 @@ shotcall-v2/
 
 ## Abas do app
 
-Mesmo menu do web, como abas nativas (`NativeTabs`): **Jogos** · **Time** · **Ligas** · **Perfil**.
-O sino de notificações e as configurações ficam no cabeçalho do Perfil. Sair fica em Configurações.
+Mesmo menu do web: **Jogos** · **Time** · **Ligas** · **Perfil**, e **Adm** só para admin (o link "Admin"
+do web, com Usuários, Prêmios, Missões e Mercado; criar e editar prêmio ou missão abre o site).
+A barra é própria (`components/tab-bar.tsx`), não a nativa: placa com contorno grosso e sombra chapada, aba
+ativa em pílula na cor da marca. Todo topo é a faixa de alambrado (`components/app-header.tsx`) com a marca e o
+sino; no Perfil, também a engrenagem. As telas ficam sobre o concreto (`components/backdrop.tsx`).
+Sair fica em Configurações.
 
 ## nativize-now (por valor, de cima para baixo)
 
